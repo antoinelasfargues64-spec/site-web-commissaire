@@ -540,7 +540,9 @@
             { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire' },
             { type: 'img', src: 'photos-albi/albi3.jpg', alt: 'Albi 3' },
             { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Safety Car' },
-            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK' }
+            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK' },
+            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 1' },
+            { type: 'video', src: 'photos_arnos1/arnos16.mp4', poster: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 16' }
         ];
 
         function shuffleArray(arr) {
@@ -552,6 +554,16 @@
             return copy;
         }
 
+        function forcePlayVideos(root) {
+            (root || document).querySelectorAll('video').forEach(v => {
+                v.muted = true;
+                v.playsInline = true;
+                v.load();
+                const p = v.play();
+                if (p !== undefined) p.catch(() => {});
+            });
+        }
+
         function renderHomeGalleryPreview() {
             const container = document.getElementById('home-gallery-grid');
             if (!container) return;
@@ -560,7 +572,7 @@
                 if (item.type === 'video') {
                     return `
                         <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                            <video preload="metadata" poster="${item.poster}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                            <video preload="auto" poster="${item.poster}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
                                 <source src="${item.src}" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
@@ -574,6 +586,7 @@
                     </div>
                 `;
             }).join('');
+            forcePlayVideos(container);
         }
 
         let currentLang = localStorage.getItem('site_lang') || 'fr';
@@ -741,6 +754,7 @@
                 btnDesc.className = "pb-2 text-gray-500 border-b-2 border-transparent hover:text-white transition-colors focus:outline-none";
                 contentPhoto.classList.add('active');
                 contentDesc.classList.remove('active');
+                forcePlayVideos(contentPhoto);
             }
         }
 
@@ -752,13 +766,18 @@
             const mediaNodes = grille.querySelectorAll('.media-element');
             
             galerieActuelle = Array.from(mediaNodes).map(node => {
-                if (node.tagName.toLowerCase() === 'video') return { type: 'video', src: node.querySelector('source').src };
-                return { type: 'img', src: node.src };
+                if (node.tagName.toLowerCase() === 'video') {
+                    const srcVal = node.getAttribute('data-video-src') || (node.querySelector('source') ? node.querySelector('source').getAttribute('src') : node.currentSrc);
+                    return { type: 'video', src: srcVal };
+                }
+                return { type: 'img', src: node.getAttribute('src') || node.src };
             });
 
             const elementClique = element.querySelector('.media-element');
-            const srcClique = elementClique.tagName.toLowerCase() === 'video' ? elementClique.querySelector('source').src : elementClique.src;
-            indexMediaActuel = galerieActuelle.findIndex(m => m.src === srcClique);
+            const srcClique = elementClique.tagName.toLowerCase() === 'video'
+                ? (elementClique.getAttribute('data-video-src') || (elementClique.querySelector('source') ? elementClique.querySelector('source').getAttribute('src') : elementClique.currentSrc))
+                : (elementClique.getAttribute('src') || elementClique.src);
+            indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
 
             afficherDansLightbox();
             
@@ -773,6 +792,7 @@
 
         function afficherDansLightbox() {
             const media = galerieActuelle[indexMediaActuel];
+            if (!media) return;
             const imgEl = document.getElementById('lightbox-img');
             const vidEl = document.getElementById('lightbox-video');
             
@@ -780,14 +800,25 @@
                 imgEl.classList.add('hidden');
                 imgEl.src = '';
                 vidEl.classList.remove('hidden');
-                vidEl.src = media.src;
+                vidEl.pause();
+                vidEl.removeAttribute('src');
+                vidEl.innerHTML = `<source src="${media.src}" type="video/mp4">`;
+                vidEl.muted = true;
+                vidEl.playsInline = true;
                 vidEl.load();
-                let playPromise = vidEl.play();
-                if (playPromise !== undefined) playPromise.catch(() => {});
+                const startPlay = () => {
+                    const p = vidEl.play();
+                    if (p !== undefined) {
+                        p.then(() => { vidEl.muted = false; }).catch(() => { vidEl.muted = true; vidEl.play().catch(() => {}); });
+                    }
+                };
+                vidEl.addEventListener('canplay', startPlay, { once: true });
+                startPlay();
             } else {
                 vidEl.classList.add('hidden');
                 vidEl.pause();
-                vidEl.src = '';
+                vidEl.removeAttribute('src');
+                vidEl.innerHTML = '';
                 imgEl.classList.remove('hidden');
                 imgEl.src = media.src;
             }
@@ -806,8 +837,10 @@
             setTimeout(() => {
                 lightbox.classList.add('hidden'); lightbox.classList.remove('flex');
                 document.getElementById('lightbox-img').src = '';
-                document.getElementById('lightbox-video').pause();
-                document.getElementById('lightbox-video').src = '';
+                const vidEl = document.getElementById('lightbox-video');
+                vidEl.pause();
+                vidEl.removeAttribute('src');
+                vidEl.innerHTML = '';
             }, 300);
             document.removeEventListener('keydown', gestionClavierLightbox);
         }
@@ -957,7 +990,16 @@
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
                     </div>
                 `;
-                contentPhoto.innerHTML = prepGallery;
+                contentPhoto.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
+                            <video preload="auto" poster="photos_arnos1/arnos1.jpg" data-video-src="photos_arnos1/arnos16.mp4" autoplay loop muted playsinline class="w-full h-full object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                                <source src="photos_arnos1/arnos16.mp4" type="video/mp4">
+                            </video>
+                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                        </div>
+                    </div>
+                `;
             }
             else if (nomEvent === 'trophee_arnos') {
                 contentDesc.innerHTML = `
@@ -1023,7 +1065,7 @@
                 contentPhoto.innerHTML = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                            <video preload="metadata" poster="photos-albi/albi1.jpg" autoplay loop muted playsinline class="w-full h-full object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                            <video preload="auto" poster="photos-albi/albi1.jpg" data-video-src="photos-albi/albi4.mp4" autoplay loop muted playsinline class="w-full h-full object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
                                 <source src="photos-albi/albi4.mp4" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
