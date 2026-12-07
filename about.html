@@ -13,19 +13,6 @@
             if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
             window.scrollTo(0, 0);
         }
-
-        function gererErreurFsbk(img) {
-            if (!img.dataset.fallbackStep) {
-                img.dataset.fallbackStep = '1';
-                img.src = 'photos-motos/d%C3%A9part-fsbk.jpg';
-            } else if (img.dataset.fallbackStep === '1') {
-                img.dataset.fallbackStep = '2';
-                img.src = 'photos-motos/depart-fsbk.jpg';
-            } else if (img.dataset.fallbackStep === '2') {
-                img.dataset.fallbackStep = '3';
-                img.src = 'photos-motos/d%C3%A9part-fsbk.JPG';
-            }
-        }
     </script>
     <style>
         :root {
@@ -59,14 +46,19 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-    <!-- MENU DE NAVIGATION -->
+    <!-- MENU DE NAVIGATION + BOUTON LANGUE -->
     <nav class="fixed top-0 w-full z-50 pointer-events-none">
-        <div class="max-w-7xl mx-auto w-full flex justify-end p-4 md:p-6 md:px-8">
+        <div class="max-w-7xl mx-auto w-full flex justify-end items-center gap-3 p-4 md:p-6 md:px-8">
             <div class="flex gap-4 md:gap-8 pointer-events-auto bg-black bg-opacity-60 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl">
-                <a href="index.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase">Accueil</a>
-                <a href="about.html" class="nav-link active text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase">À propos</a>
-                <a href="gallery.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase">Galerie</a>
+                <a href="index.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_home">Accueil</a>
+                <a href="about.html" class="nav-link active text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_about">À propos</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_gallery">Galerie</a>
             </div>
+            <button id="lang-btn" onclick="toggleLanguage()" class="pointer-events-auto bg-black bg-opacity-60 hover:border-red-600 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase flex items-center gap-1.5" aria-label="Changer de langue">
+                <span id="lang-fr" class="text-red-500">FR</span>
+                <span class="text-gray-600">/</span>
+                <span id="lang-en" class="text-gray-400">EN</span>
+            </button>
         </div>
     </nav>
 
@@ -75,31 +67,31 @@
         
         <div class="w-full">
             <div class="mb-12 relative pt-12">
-                <div class="text-[3.5rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] font-bold text-gray-400 opacity-5 absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">OFFICIEL</div>
-                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing">À propos <span class="text-gray-500">d'Antoine</span></h2>
+                <div class="text-[3.5rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] font-bold text-gray-400 opacity-5 absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_official">OFFICIEL</div>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="about_title">À propos <span class="text-gray-500">d'Antoine</span></h2>
             </div>
 
             <!-- BLOC 1 : ORIGINE DE LA PASSION -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16 md:mb-24">
                 <div class="md:col-span-5 relative order-2 md:order-1">
                     <div class="aspect-[3/4] bg-[#161616] border border-gray-800 rounded-lg overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/4_ans.jpg" alt="Antoine enfant - Passion Automobile" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/4_ans.jpg" alt="Antoine enfant" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 border-t-4 border-l-4 border-red-600 -z-10"></div>
                 </div>
 
                 <div class="md:col-span-7 space-y-4 md:space-y-6 text-gray-300 font-light leading-relaxed order-1 md:order-2">
-                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase">L'origine d'une passion</h3>
-                    <p class="text-base md:text-lg">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase" data-i18n="b1_title">L'origine d'une passion</h3>
+                    <p class="text-base md:text-lg" data-i18n="b1_p1">
                         Tout a commencé ici, à Pau, à l'âge de 4 ans, lors de mon tout premier Grand Prix de Pau. C'est au cœur de cette effervescence et au plus près des moteurs que cette vocation pour le sport automobile est née.
                     </p>
-                    <p class="text-base md:text-lg">
+                    <p class="text-base md:text-lg" data-i18n="b1_p2">
                         Un rendez-vous incontournable : j'y suis allé tous les ans, sans exception, jusqu'en 2019. Cette année-là, je suis passé de l'autre côté de la barrière pour devenir bénévole dans l'organisation. Une transition naturelle qui a transformé un attachement d'enfance en un engagement de terrain concret.
                     </p>
-                    <p class="text-base md:text-lg">
+                    <p class="text-base md:text-lg" data-i18n="b1_p3">
                         À partir de 2020, mon attrait pour la compétition s'est naturellement élargi aux différents tracés de la région paloise, m'amenant à me rendre très régulièrement sur les circuits d'Arnos et de Nogaro pour y vivre l'intensité des week-ends de course en tant que spectateur.
                     </p>
-                    <p class="text-base md:text-lg">
+                    <p class="text-base md:text-lg" data-i18n="b1_p4">
                         L'année 2022 a marqué une nouvelle étape décisive dans mon parcours, avec ma première participation au Grand Prix de Pau sous l'égide de la FIA, une expérience particulièrement formatrice vécue au rythme exigeant des championnats internationaux WTCR et ETCR.
                     </p>
                 </div>
@@ -108,21 +100,21 @@
             <!-- BLOC 2 : PRÉSENTATION ACTUELLE (AUTO) -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16 md:mb-24">
                 <div class="md:col-span-7 space-y-4 md:space-y-6 text-gray-300 font-light leading-relaxed">
-                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase">Vivre la passion autrement</h3>
-                    <p class="text-base md:text-lg">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase" data-i18n="b2_title">Vivre la passion autrement</h3>
+                    <p class="text-base md:text-lg" data-i18n-html="b2_p1">
                         Passionné de sport automobile depuis toujours, j'officie en tant que <strong class="text-white">Commissaire de Piste</strong> sur les circuits de France. Mon rôle est d'assurer la sécurité des pilotes, du public et le bon déroulement des épreuves sur quatre roues.
                     </p>
-                    <p class="text-base md:text-lg">
+                    <p class="text-base md:text-lg" data-i18n-html="b2_p2">
                         De l'adrénaline des départs en peloton à la gestion des incidents de course, chaque meeting exige <span class="text-red-500 font-bold">rigueur, réactivité et sang-froid</span>. J'ai eu l'opportunité d'intervenir sur des tracés mythiques et des compétitions variées : Grand Prix Camions, Tour Auto, Coupe de France des Circuits, etc.
                     </p>
                     <div class="pt-2 md:pt-4 flex flex-wrap gap-4">
-                        <span class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider">Licence FFSA</span></span>
+                        <span class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffsa">Licence FFSA</span></span>
                     </div>
                 </div>
                 
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#161616] border border-gray-800 rounded-lg overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/about.jpg" alt="Antoine - Commissaire de Piste Auto" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal Auto" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-4 border-r-4 border-red-600 -z-10"></div>
                 </div>
@@ -132,21 +124,21 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
                 <div class="md:col-span-5 relative order-2 md:order-1">
                     <div class="aspect-[3/4] bg-[#161616] border border-gray-800 rounded-lg overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos-motos/départ-fsbk.jpg" onerror="gererErreurFsbk(this)" alt="Départ FSBK - Moto" class="w-full h-full object-cover object-center opacity-80 hover:opacity-100 transition-opacity">
+                        <img src="photos-motos/départ-fsbk.jpg" alt="FSBK Start - Moto" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 border-t-4 border-l-4 border-red-600 -z-10"></div>
                 </div>
 
                 <div class="md:col-span-7 space-y-4 md:space-y-6 text-gray-300 font-light leading-relaxed order-1 md:order-2">
-                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase">L'appel du deux-roues</h3>
-                    <p class="text-base md:text-lg">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white mb-2 font-racing tracking-wide uppercase" data-i18n="b3_title">L'appel du deux-roues</h3>
+                    <p class="text-base md:text-lg" data-i18n="b3_p1">
                         Si l'automobile a bercé mes premières années, c'est grâce aux réseaux sociaux que j'ai pu découvrir de plus près le monde fascinant des courses de motos. Passer du volant au guidon, c'est s'ouvrir à une toute autre approche de la compétition.
                     </p>
-                    <p class="text-base md:text-lg">
+                    <p class="text-base md:text-lg" data-i18n="b3_p2">
                         Sur deux roues, la dynamique des trajectoires, la gestion des drapeaux et les types d'interventions en cas de chute diffèrent radicalement. Ce nouveau défi me permet d'élargir mon champ d'action sur la piste et de vivre l'adrénaline des sports mécaniques sous un angle inédit.
                     </p>
                     <div class="pt-2 md:pt-4 flex flex-wrap gap-4">
-                        <span class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider">Licence FFM</span></span>
+                        <span class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffm">Licence FFM</span></span>
                     </div>
                 </div>
             </div>
@@ -154,5 +146,74 @@
         </div>
     </section>
 
+    <script>
+        let currentLang = localStorage.getItem('site_lang') || 'fr';
+
+        const translations = {
+            fr: {
+                page_title: "À propos - Antoine Lasfargues",
+                nav_home: "Accueil", nav_about: "À propos", nav_gallery: "Galerie",
+                bg_official: "OFFICIEL",
+                about_title: 'À propos <span class="text-gray-500">d\'Antoine</span>',
+                b1_title: "L'origine d'une passion",
+                b1_p1: "Tout a commencé ici, à Pau, à l'âge de 4 ans, lors de mon tout premier Grand Prix de Pau. C'est au cœur de cette effervescence et au plus près des moteurs que cette vocation pour le sport automobile est née.",
+                b1_p2: "Un rendez-vous incontournable : j'y suis allé tous les ans, sans exception, jusqu'en 2019. Cette année-là, je suis passé de l'autre côté de la barrière pour devenir bénévole dans l'organisation. Une transition naturelle qui a transformé un attachement d'enfance en un engagement de terrain concret.",
+                b1_p3: "À partir de 2020, mon attrait pour la compétition s'est naturellement élargi aux différents tracés de la région paloise, m'amenant à me rendre très régulièrement sur les circuits d'Arnos et de Nogaro pour y vivre l'intensité des week-ends de course en tant que spectateur.",
+                b1_p4: "L'année 2022 a marqué une nouvelle étape décisive dans mon parcours, avec ma première participation au Grand Prix de Pau sous l'égide de la FIA, une expérience particulièrement formatrice vécue au rythme exigeant des championnats internationaux WTCR et ETCR.",
+                b2_title: "Vivre la passion autrement",
+                b2_p1: 'Passionné de sport automobile depuis toujours, j\'officie en tant que <strong class="text-white">Commissaire de Piste</strong> sur les circuits de France. Mon rôle est d\'assurer la sécurité des pilotes, du public et le bon déroulement des épreuves sur quatre roues.',
+                b2_p2: 'De l\'adrénaline des départs en peloton à la gestion des incidents de course, chaque meeting exige <span class="text-red-500 font-bold">rigueur, réactivité et sang-froid</span>. J\'ai eu l\'opportunité d\'intervenir sur des tracés mythiques et des compétitions variées : Grand Prix Camions, Tour Auto, Coupe de France des Circuits, etc.',
+                lic_ffsa: "Licence FFSA",
+                b3_title: "L'appel du deux-roues",
+                b3_p1: "Si l'automobile a bercé mes premières années, c'est grâce aux réseaux sociaux que j'ai pu découvrir de plus près le monde fascinant des courses de motos. Passer du volant au guidon, c'est s'ouvrir à une toute autre approche de la compétition.",
+                b3_p2: "Sur deux roues, la dynamique des trajectoires, la gestion des drapeaux et les types d'interventions en cas de chute diffèrent radicalement. Ce nouveau défi me permet d'élargir mon champ d'action sur la piste et de vivre l'adrénaline des sports mécaniques sous un angle inédit.",
+                lic_ffm: "Licence FFM"
+            },
+            en: {
+                page_title: "About - Antoine Lasfargues",
+                nav_home: "Home", nav_about: "About", nav_gallery: "Gallery",
+                bg_official: "OFFICIAL",
+                about_title: 'About <span class="text-gray-500">Antoine</span>',
+                b1_title: "The Origin of a Passion",
+                b1_p1: "It all started here in Pau at the age of 4, during my very first Pau Grand Prix. It was in the heart of this atmosphere and up close to the engines that my calling for motorsport was born.",
+                b1_p2: "An unmissable tradition: I attended every single year without exception until 2019. That year, I crossed to the other side of the barrier to volunteer in the event organization—a natural transition that turned a childhood attachment into hands-on commitment.",
+                b1_p3: "From 2020 onwards, my passion for racing expanded to other tracks around the Pau region, leading me to regularly visit the Pau-Arnos and Nogaro circuits to experience the intensity of race weekends as a spectator.",
+                b1_p4: "2022 marked a decisive milestone in my journey with my first participation in the Pau Grand Prix under the FIA banner—a formative experience lived at the demanding pace of the international WTCR and ETCR championships.",
+                b2_title: "Living the Passion Differently",
+                b2_p1: 'A lifelong motorsport enthusiast, I officiate as a <strong class="text-white">Track Marshal</strong> on circuits across France. My role is to ensure the safety of drivers and spectators, as well as the smooth running of four-wheel racing events.',
+                b2_p2: 'From the adrenaline of pack starts to managing on-track incidents, every race weekend demands <span class="text-red-500 font-bold">precision, responsiveness, and composure</span>. I have had the opportunity to officiate on iconic tracks across diverse series: Truck Grand Prix, Tour Auto, French Circuit Cup, and more.',
+                lic_ffsa: "FFSA License",
+                b3_title: "The Call of Two Wheels",
+                b3_p1: "While car racing shaped my early years, social media introduced me more closely to the fascinating world of motorcycle racing. Moving from steering wheels to handlebars opens up a completely different approach to competition.",
+                b3_p2: "On two wheels, racing lines, flag management, and crash recovery procedures differ dramatically. This new challenge allows me to broaden my skills trackside and experience the adrenaline of motorsport from a fresh perspective.",
+                lic_ffm: "FFM License"
+            }
+        };
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('site_lang', lang);
+            document.documentElement.lang = lang;
+            document.title = translations[lang].page_title;
+
+            document.getElementById('lang-fr').className = lang === 'fr' ? 'text-red-500' : 'text-gray-400';
+            document.getElementById('lang-en').className = lang === 'en' ? 'text-red-500' : 'text-gray-400';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (translations[lang][key]) el.innerHTML = translations[lang][key];
+            });
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => applyLanguage(currentLang));
+    </script>
 </body>
 </html>
