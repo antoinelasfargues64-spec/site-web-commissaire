@@ -88,13 +88,14 @@
 
     <!-- MENU DE NAVIGATION + BOUTON LANGUE -->
     <nav class="fixed top-0 w-full z-50 pointer-events-none">
-        <div class="max-w-7xl mx-auto w-full flex justify-end items-center gap-3 p-4 md:p-6 md:px-8">
-            <div class="flex gap-4 md:gap-8 pointer-events-auto bg-black bg-opacity-60 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl">
-                <a href="index.html" class="nav-link active text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_home">Accueil</a>
-                <a href="about.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_about">À propos</a>
-                <a href="gallery.html" class="nav-link text-white hover:text-red-500 font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_gallery">Galerie</a>
+        <div class="max-w-7xl mx-auto w-full flex justify-end items-center gap-2 sm:gap-3 p-4 md:p-6 md:px-8">
+            <div class="flex gap-3 sm:gap-4 md:gap-8 pointer-events-auto bg-black bg-opacity-60 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl">
+                <a href="index.html" class="nav-link active text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_home">Accueil</a>
+                <a href="about.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_about">À propos</a>
+                <a href="gallery.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_gallery">Galerie</a>
+                <a href="contact.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_contact">Contact</a>
             </div>
-            <button id="lang-btn" onclick="toggleLanguage()" class="pointer-events-auto bg-black bg-opacity-60 hover:border-red-600 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl font-racing text-lg md:text-2xl tracking-widest transition-colors uppercase flex items-center gap-1.5" aria-label="Changer de langue">
+            <button id="lang-btn" onclick="toggleLanguage()" class="pointer-events-auto bg-black bg-opacity-60 hover:border-red-600 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase flex items-center gap-1.5" aria-label="Changer de langue">
                 <span id="lang-fr" class="text-red-500">FR</span>
                 <span class="text-gray-600">/</span>
                 <span id="lang-en" class="text-gray-400">EN</span>
@@ -502,6 +503,7 @@
                         <li><a href="index.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_home">Accueil</a></li>
                         <li><a href="about.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_about">À propos</a></li>
                         <li><a href="gallery.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_gallery">Galerie</a></li>
+                        <li><a href="contact.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -530,7 +532,6 @@
     </footer>
 
     <script>
-        // Catalogue complet des médias des sous-dossiers (4_ans.jpg exclu)
         const mediaCatalog = [
             { type: 'video', src: 'photos-albi/albi4.mp4', poster: 'photos-albi/albi1.jpg', alt: 'Albi 4' },
             { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Action piste' },
@@ -572,7 +573,7 @@
                 if (item.type === 'video') {
                     return `
                         <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                            <video preload="auto" poster="${item.poster}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                            <video preload="auto" poster="${item.poster}" data-video-src="${item.src}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
                                 <source src="${item.src}" type="video/mp4">
                             </video>
                             <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
@@ -595,7 +596,7 @@
         const translations = {
             fr: {
                 page_title: "Accueil | Antoine LASFARGUES Commissaire",
-                nav_home: "Accueil", nav_about: "À propos", nav_gallery: "Galerie",
+                nav_home: "Accueil", nav_about: "À propos", nav_gallery: "Galerie", nav_contact: "Contact",
                 tab_specs: "FICHE TECHNIQUE", tab_gallery: "GALERIE PHOTO", btn_close: "FERMER",
                 hero_subtitle: "Commissaire de piste international FFSA & FFM",
                 gallery_title: 'Action <span class="text-gray-500">en piste</span>',
@@ -629,7 +630,7 @@
             },
             en: {
                 page_title: "Home | Antoine LASFARGUES Marshal",
-                nav_home: "Home", nav_about: "About", nav_gallery: "Gallery",
+                nav_home: "Home", nav_about: "About", nav_gallery: "Gallery", nav_contact: "Contact",
                 tab_specs: "TECHNICAL SHEET", tab_gallery: "PHOTO GALLERY", btn_close: "CLOSE",
                 hero_subtitle: "International Track Marshal FFSA & FFM",
                 gallery_title: 'Track <span class="text-gray-500">Action</span>',
