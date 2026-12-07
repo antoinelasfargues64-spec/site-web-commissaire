@@ -1,1 +1,7 @@
-
+{
+  "name": "portfolio-antoine-lasfargues",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
