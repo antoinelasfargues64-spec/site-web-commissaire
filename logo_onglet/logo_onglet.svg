@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 300">
+  <style>
+    /* Thème clair par défaut */
+    .noir  { fill: #12151C; }
+    .gris  { fill: #4A4F5A; }
+    .rouge { fill: #D3292C; }
+
+    /* Bascule automatique si le navigateur est en thème sombre */
+    @media (prefers-color-scheme: dark) {
+      .noir  { fill: #FFFFFF; }
+      .gris  { fill: #B0B6C0; }
+      .rouge { fill: #EF4444; }
+    }
+  </style>
+
+  
+  <g class="noir">
+    
+  </g>
+  <g class="gris">
+    
+  </g>
+  <g class="rouge">
+    
+  </g>
+</svg>
