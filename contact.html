@@ -114,11 +114,10 @@
                 </div>
             </div>
 
-            <!-- FORMULAIRE DE CONTACT DIRECT (SANS OUTLOOK) -->
+            <!-- FORMULAIRE DE CONTACT DIRECT VIA /api/contact -->
             <div class="lg:col-span-7 bg-[#121212] border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
                 <form id="contact-form" onsubmit="envoyerMessage(event)" class="space-y-5">
-                    <!-- Champ anti-spam caché -->
-                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <input type="checkbox" id="botcheck" name="botcheck" class="hidden" style="display: none;">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
@@ -142,8 +141,8 @@
                     </div>
 
                     <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
-                        <button id="submit-btn" type="submit" class="btn-racing bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 shadow-[0_0_20px_rgba(230,0,0,0.4)] self-start">
-                            <span id="submit-text" class="btn-racing-text tracking-widest text-base md:text-lg font-racing" data-i18n="btn_send">ENVOYER LE MESSAGE</span>
+                        <button id="submit-btn" type="submit" class="btn-racing bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 shadow-[0_0_20px_rgba(230,0,0,0.4)] self-start shrink-0">
+                            <span id="submit-text" class="btn-racing-text tracking-widest text-base md:text-lg font-racing whitespace-nowrap" data-i18n="btn_send">ENVOYER LE MESSAGE</span>
                         </button>
                         <p id="form-status" class="text-sm font-medium hidden"></p>
                     </div>
@@ -231,7 +230,7 @@
                 btn_send: "ENVOYER LE MESSAGE",
                 btn_sending: "ENVOI EN COURS...",
                 status_success: "Message envoyé avec succès ! Merci pour votre prise de contact.",
-                status_error: "Une erreur est survenue lors de l'envoi. Réessayez dans un instant.",
+                status_error: "Une erreur est survenue lors de l'envoi. Vérifiez la configuration SMTP sur Vercel.",
                 footer_role: "Commissaire de piste FFSA & FFM",
                 footer_desc: "Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.",
                 footer_nav: "Navigation",
@@ -258,7 +257,7 @@
                 btn_send: "SEND MESSAGE",
                 btn_sending: "SENDING...",
                 status_success: "Message sent successfully! Thank you for reaching out.",
-                status_error: "An error occurred while sending. Please try again shortly.",
+                status_error: "An error occurred while sending. Please check your SMTP settings on Vercel.",
                 footer_role: "FFSA & FFM Track Marshal",
                 footer_desc: "Commitment, safety, and passion at the heart of car and motorcycle racing circuits across France and internationally.",
                 footer_nav: "Navigation",
@@ -306,13 +305,14 @@
             const email = document.getElementById('email').value.trim();
             const sujet = document.getElementById('sujet').value.trim();
             const message = document.getElementById('message').value.trim();
+            const botcheck = document.getElementById('botcheck').checked;
 
             submitBtn.disabled = true;
             submitText.textContent = translations[currentLang].btn_sending;
             statusEl.classList.add('hidden');
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/antoinelasfarguesmarshal@outlook.com', {
+                const response = await fetch('/api/contact', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -321,19 +321,21 @@
                     body: JSON.stringify({
                         name: nom,
                         email: email,
-                        _replyto: email,
-                        _subject: `[Portfolio Commissaire] ${sujet}`,
-                        message: message
+                        subject: sujet,
+                        message: message,
+                        botcheck: botcheck
                     })
                 });
 
-                if (response.ok) {
+                const data = await response.json();
+
+                if (response.ok && data.success) {
                     form.reset();
                     statusEl.textContent = translations[currentLang].status_success;
                     statusEl.className = 'text-sm font-medium text-green-400';
                     statusEl.classList.remove('hidden');
                 } else {
-                    throw new Error('HTTP error');
+                    throw new Error(data.error || 'Send failed');
                 }
             } catch (err) {
                 statusEl.textContent = translations[currentLang].status_error;
