@@ -41,7 +41,8 @@
         
         .tag-racing { transform: skewX(-10deg); display: inline-block; transition: all 0.25s ease; }
         .tag-racing-text { transform: skewX(10deg); display: inline-block; }
-        a.tag-racing:hover { background-color: #e60000; transform: skewX(-10deg) translateY(-2px); box-shadow: 0 6px 18px rgba(230, 0, 0, 0.45); }
+        a.tag-racing { cursor: pointer; }
+        a.tag-racing:hover { background-color: var(--racing-red); transform: skewX(-10deg) translateY(-2px); box-shadow: 0 6px 18px rgba(230, 0, 0, 0.45); }
 
         .nav-link { position: relative; }
         .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: var(--racing-red); transition: width 0.3s; }
@@ -111,8 +112,8 @@
                     <p class="text-base md:text-lg" data-i18n-html="b2_p2">
                         De l'adrénaline des départs en peloton à la gestion des incidents de course, chaque meeting exige <span class="text-red-500 font-bold">rigueur, réactivité et sang-froid</span>. J'ai eu l'opportunité d'intervenir sur des tracés mythiques et des compétitions variées : Grand Prix Camions, Tour Auto, Coupe de France des Circuits, etc.
                     </p>
-                    <div class="pt-2 md:pt-4 flex flex-wrap gap-4">
-                        <a href="https://www.ffsa.org/encadrer/etre-officiel-benevole/devenir-commissaire" target="_blank" rel="noopener noreferrer" class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffsa">Licence FFSA</span></a>
+                    <div class="pt-2 md:pt-4 flex flex-wrap gap-4 relative z-10">
+                        <a href="https://www.ffsa.org/encadrer/etre-officiel-benevole/devenir-commissaire" target="_blank" rel="noopener noreferrer" role="button" class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffsa">Licence FFSA</span></a>
                     </div>
                 </div>
                 
@@ -141,8 +142,8 @@
                     <p class="text-base md:text-lg" data-i18n="b3_p2">
                         Sur deux roues, la dynamique des trajectoires, la gestion des drapeaux et les types d'interventions en cas de chute diffèrent radicalement. Ce nouveau défi me permet d'élargir mon champ d'action sur la piste et de vivre l'adrénaline des sports mécaniques sous un angle inédit.
                     </p>
-                    <div class="pt-2 md:pt-4 flex flex-wrap gap-4">
-                        <a href="https://benevoles.ffmoto.org/commissaire-de-piste" target="_blank" rel="noopener noreferrer" class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffm">Licence FFM</span></a>
+                    <div class="pt-2 md:pt-4 flex flex-wrap gap-4 relative z-10">
+                        <a href="https://benevoles.ffmoto.org/commissaire-de-piste" target="_blank" rel="noopener noreferrer" role="button" class="tag-racing bg-[#161616] px-4 py-2 border-b border-red-600"><span class="tag-racing-text text-xs md:text-sm text-white font-bold uppercase tracking-wider" data-i18n="lic_ffm">Licence FFM</span></a>
                     </div>
                 </div>
             </div>
