@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -164,7 +163,7 @@
         </a>
     </header>
 
-    <!-- SECTION APERÇU GALERIE (DISPOSITION EN COLONNES) -->
+    <!-- SECTION APERÇU GALERIE (COLONNES ALÉATOIRES) -->
     <section id="gallery-preview" class="pt-24 pb-12 px-4 sm:px-8 max-w-5xl mx-auto relative z-10 border-b border-gray-900 overflow-hidden">
         <div class="mb-12 relative flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="relative pt-10">
@@ -177,39 +176,7 @@
             </a>
         </div>
 
-        <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 w-full mx-auto" id="home-gallery-grid">
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <video preload="metadata" poster="photos-albi/albi1.jpg" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                    <source src="photos-albi/albi4.mp4" type="video/mp4">
-                </video>
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <img src="photos_commissaire/header 1.jpg" alt="Action" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <img src="photos-albi/albi1.jpg" alt="Albi" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <img src="photos_commissaire/header 2.jpg" alt="Flag" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-            
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <img src="photos-albi/albi2.jpg" alt="Albi 2" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-
-            <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                <img src="photos-motos/départ-fsbk.jpg" alt="Moto FSBK" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-            </div>
-        </div>
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 w-full mx-auto" id="home-gallery-grid"></div>
     </section>
 
     <!-- SECTION TEASER "À PROPOS" -->
@@ -563,6 +530,52 @@
     </footer>
 
     <script>
+        // Catalogue complet des médias des sous-dossiers (4_ans.jpg exclu)
+        const mediaCatalog = [
+            { type: 'video', src: 'photos-albi/albi4.mp4', poster: 'photos-albi/albi1.jpg', alt: 'Albi 4' },
+            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Action piste' },
+            { type: 'img', src: 'photos-albi/albi1.jpg', alt: 'Albi 1' },
+            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau' },
+            { type: 'img', src: 'photos-albi/albi2.jpg', alt: 'Albi 2' },
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire' },
+            { type: 'img', src: 'photos-albi/albi3.jpg', alt: 'Albi 3' },
+            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Safety Car' },
+            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK' }
+        ];
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function renderHomeGalleryPreview() {
+            const container = document.getElementById('home-gallery-grid');
+            if (!container) return;
+            const selected = shuffleArray(mediaCatalog).slice(0, 6);
+            container.innerHTML = selected.map(item => {
+                if (item.type === 'video') {
+                    return `
+                        <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
+                            <video preload="metadata" poster="${item.poster}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                                <source src="${item.src}" type="video/mp4">
+                            </video>
+                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#161616] overflow-hidden rounded-2xl border border-gray-800 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
+                        <img src="${item.src}" alt="${item.alt}" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         let currentLang = localStorage.getItem('site_lang') || 'fr';
         let currentMeetingOpen = null;
 
@@ -665,6 +678,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            renderHomeGalleryPreview();
             applyLanguage(currentLang);
 
             const slides = document.querySelectorAll('.hero-slide');
