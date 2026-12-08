@@ -15,106 +15,53 @@
     </script>
     <style>
         :root {
-            --racing-red: #e60000;
-            --racing-red-glow: rgba(230, 0, 0, 0.55);
-            --dark-bg: #09090b;
-            --panel-bg: #111114;
-            --sunset-grad: linear-gradient(90deg, #e85d2a 0%, #d9385a 55%, #c92a4d 100%);
-        }
+    --racing-red: #e60000;
+    --racing-red-glow: rgba(230, 0, 0, 0.55);
+    --dark-bg: #09090b;
+    --panel-bg: #111114;
+    --pw-orange: #e85d2a;
+    --pw-coral: #d9385a;
+    --pw-magenta: #c92a4d;
+    --sunset-grad: linear-gradient(90deg, #e85d2a 0%, #d9385a 55%, #c92a4d 100%);
+}
 
-        html { scroll-behavior: smooth; overflow-x: hidden; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
-        body.bg-site-motorsport {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--dark-bg);
-            color: #f4f4f5;
-            overflow-x: hidden;
-            background-image:
-                linear-gradient(180deg, rgba(232, 93, 42, 0.20) 0%, rgba(217, 56, 90, 0.16) 22%, rgba(9, 9, 11, 0.92) 55%, rgba(201, 42, 77, 0.22) 100%),
-                linear-gradient(90deg, rgba(232, 93, 42, 0.18) 0%, rgba(217, 56, 90, 0.15) 55%, rgba(201, 42, 77, 0.18) 100%);
-            background-attachment: fixed;
-        }
+/* Fond inspiré de Payton Westcott Racing : dégradé chaud orange -> corail -> magenta avec profondeur sombre */
+body.bg-site-motorsport {
+    font-family: 'Inter', sans-serif;
+    background-color: #16090e;
+    color: #f4f4f5;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(circle at 18% 15%, rgba(232, 93, 42, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 85% 45%, rgba(201, 42, 77, 0.52) 0%, transparent 52%),
+        radial-gradient(circle at 25% 82%, rgba(217, 56, 90, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.72) 48%, rgba(9, 9, 11, 0.55) 85%, rgba(201, 42, 77, 0.85) 100%),
+        linear-gradient(90deg, #e85d2a 0%, #d9385a 55%, #c92a4d 100%);
+    background-attachment: fixed;
+}
 
-        .section-band-alt {
-            background: linear-gradient(90deg, rgba(232, 93, 42, 0.08) 0%, rgba(217, 56, 90, 0.07) 55%, rgba(201, 42, 77, 0.08) 100%);
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+/* Bandes de sections avec fusion douce */
+.section-band-alt {
+    background: linear-gradient(90deg, rgba(232, 93, 42, 0.16) 0%, rgba(217, 56, 90, 0.14) 55%, rgba(201, 42, 77, 0.16) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+}
 
-        .sunset-hero-overlay {
-            background:
-                linear-gradient(90deg, rgba(232, 93, 42, 0.42) 0%, rgba(217, 56, 90, 0.34) 55%, rgba(201, 42, 77, 0.45) 100%),
-                linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, rgba(9, 9, 11, 0.35) 55%, rgba(217, 56, 90, 0.72) 100%);
-        }
+/* Voile du Hero : fusionne les photos de piste avec le dégradé horizontal */
+.sunset-hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(232, 93, 42, 0.56) 0%, rgba(217, 56, 90, 0.48) 55%, rgba(201, 42, 77, 0.58) 100%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.25) 55%, rgba(217, 56, 90, 0.82) 100%);
+}
 
-        .sunset-footer {
-            background: var(--sunset-grad);
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-        }
-
-        ::selection { background-color: var(--racing-red); color: #ffffff; }
-        ::-moz-selection { background-color: var(--racing-red); color: #ffffff; }
-
-        h1, h2, h3, h4, h5, .font-racing { font-family: 'Teko', sans-serif; text-transform: uppercase; }
-        .accent-red { color: var(--racing-red); }
-
-        .btn-racing { transform: skewX(-15deg); transition: all 0.3s ease; position: relative; overflow: hidden; }
-        .btn-racing-text { transform: skewX(15deg); display: inline-block; }
-        .btn-racing:hover { box-shadow: 0 0 20px var(--racing-red-glow); transform: skewX(-15deg) scale(1.05); }
-
-        .meeting-card {
-            background: linear-gradient(145deg, rgba(20, 20, 24, 0.90) 0%, rgba(12, 12, 15, 0.94) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 4px solid rgba(255, 255, 255, 0.20);
-            border-radius: 0.75rem;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .meeting-card:hover {
-            border-color: rgba(255, 255, 255, 0.16);
-            border-left-color: var(--racing-red);
-            transform: translateX(10px);
-            box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.85);
-        }
-
-        .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
-        .reveal-visible { opacity: 1; transform: translateX(0); }
-
-        .tag-racing { transform: skewX(-10deg); display: inline-block; }
-        .tag-racing-text { transform: skewX(10deg); display: inline-block; }
-
-        .custom-alert {
-            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: var(--panel-bg); border: 1px solid rgba(255, 255, 255, 0.12); border-top: 4px solid var(--racing-red);
-            border-radius: 0.75rem;
-            padding: 1.25rem; z-index: 100; box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 1);
-            display: none; width: 95%; max-width: 900px;
-            overscroll-behavior: contain;
-        }
-        @media (min-width: 768px) { .custom-alert { padding: 2rem; } }
-
-        .custom-alert.show { display: flex; flex-direction: column; animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes popIn { from { opacity: 0; transform: translate(-50%, -45%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-
-        .custom-scrollbar { overscroll-behavior: contain; }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #111114; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--racing-red); }
-
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .hero-slide { background-size: cover; background-position: center; }
-
-        .nav-link { position: relative; }
-        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: var(--racing-red); transition: width 0.3s; }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-
-        .media-container img, .media-container video {
-            backface-visibility: hidden;
-            transform: translateZ(0);
-        }
+/* Footer plein dégradé horizontal façon Payton Westcott Racing */
+.sunset-footer {
+    background: var(--sunset-grad);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
     </style>
 </head>
 <body class="bg-site-motorsport antialiased">
