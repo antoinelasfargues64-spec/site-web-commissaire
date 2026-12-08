@@ -76,12 +76,14 @@
             border-radius: 0.75rem;
             padding: 1.25rem; z-index: 100; box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 1);
             display: none; width: 95%; max-width: 900px;
+            overscroll-behavior: contain;
         }
         @media (min-width: 768px) { .custom-alert { padding: 2rem; } }
 
         .custom-alert.show { display: flex; flex-direction: column; animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes popIn { from { opacity: 0; transform: translate(-50%, -45%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 
+        .custom-scrollbar { overscroll-behavior: contain; }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #111114; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; }
@@ -123,7 +125,7 @@
     </nav>
 
     <!-- LIGHTBOX -->
-    <div id="lightbox" class="fixed inset-0 bg-[#09090b]/95 z-[150] hidden flex-col justify-center items-center opacity-0 transition-opacity duration-300 backdrop-blur-sm">
+    <div id="lightbox" onwheel="event.preventDefault()" class="fixed inset-0 bg-[#09090b]/95 z-[150] hidden flex-col justify-center items-center opacity-0 transition-opacity duration-300 backdrop-blur-sm overscroll-contain">
         <button onclick="fermerImage()" class="absolute top-6 right-6 text-zinc-400 hover:text-white transition-colors focus:outline-none z-[160] p-2">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" /></svg>
         </button>
@@ -140,7 +142,7 @@
     </div>
 
     <!-- OVERLAY POUR POP-UP MODALE -->
-    <div id="alert-overlay" class="fixed inset-0 bg-[#09090b]/85 z-[90] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm" onclick="fermerAlert()"></div>
+    <div id="alert-overlay" onwheel="event.preventDefault()" ontouchmove="event.preventDefault()" class="fixed inset-0 bg-[#09090b]/85 z-[90] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm overscroll-contain" onclick="fermerAlert()"></div>
 
     <!-- POP-UP MODALE -->
     <div id="alert-box" class="custom-alert max-h-[90vh]">
@@ -753,6 +755,20 @@
             }
         });
 
+        function lockBackgroundScroll() {
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function unlockBackgroundScroll() {
+            const modalOpen = document.getElementById('alert-box').classList.contains('show');
+            const lightboxOpen = !document.getElementById('lightbox').classList.contains('hidden');
+            if (!modalOpen && !lightboxOpen) {
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+            }
+        }
+
         function ouvrirCarte(lieu) {
             const query = encodeURIComponent(lieu);
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -771,11 +787,13 @@
                 btnPhoto.className = "pb-2 text-zinc-500 border-b-2 border-transparent hover:text-white transition-colors focus:outline-none";
                 contentDesc.classList.add('active');
                 contentPhoto.classList.remove('active');
+                contentDesc.scrollTop = 0;
             } else {
                 btnPhoto.className = "pb-2 text-red-500 border-b-2 border-red-500 hover:text-white transition-colors focus:outline-none";
                 btnDesc.className = "pb-2 text-zinc-500 border-b-2 border-transparent hover:text-white transition-colors focus:outline-none";
                 contentPhoto.classList.add('active');
                 contentDesc.classList.remove('active');
+                contentPhoto.scrollTop = 0;
                 forcePlayVideos(contentPhoto);
             }
         }
@@ -806,6 +824,7 @@
             const lightbox = document.getElementById('lightbox');
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
+            lockBackgroundScroll();
             setTimeout(() => { lightbox.classList.remove('opacity-0'); }, 10);
 
             lightbox.onclick = function(e) { if (e.target.id === 'lightbox') fermerImage(); };
@@ -863,6 +882,7 @@
                 vidEl.pause();
                 vidEl.removeAttribute('src');
                 vidEl.innerHTML = '';
+                unlockBackgroundScroll();
             }, 300);
             document.removeEventListener('keydown', gestionClavierLightbox);
         }
@@ -1700,8 +1720,11 @@
 
             alertBox.classList.add('show');
             alertOverlay.classList.remove('hidden');
+            alertBox.scrollTop = 0;
+            contentDesc.scrollTop = 0;
+            contentPhoto.scrollTop = 0;
+            lockBackgroundScroll();
             setTimeout(() => alertOverlay.classList.remove('opacity-0'), 10);
-            document.body.style.overflow = 'hidden';
         }
 
         function fermerAlert() {
@@ -1710,10 +1733,10 @@
             const alertOverlay = document.getElementById('alert-overlay');
             alertBox.classList.remove('show');
             alertOverlay.classList.add('opacity-0');
-            setTimeout(() => { alertOverlay.classList.add('hidden'); }, 300);
-            if (document.getElementById('lightbox').classList.contains('hidden')) {
-                document.body.style.overflow = 'auto';
-            }
+            setTimeout(() => {
+                alertOverlay.classList.add('hidden');
+                unlockBackgroundScroll();
+            }, 300);
         }
     </script>
 </body>
