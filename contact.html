@@ -20,20 +20,27 @@
     <style>
         :root {
             --racing-red: #e60000;
-            --racing-red-glow: rgba(230, 0, 0, 0.6);
-            --dark-bg: #0a0a0a;
-            --panel-bg: #121212;
+            --racing-red-glow: rgba(230, 0, 0, 0.55);
+            --dark-bg: #09090b;
+            --panel-bg: #111114;
         }
-        
+
         html, body { overflow-x: hidden; }
 
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: var(--dark-bg); 
-            color: #f3f4f6; 
-            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+        body.bg-site-motorsport {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #f4f4f5;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 50% -10%, rgba(230, 0, 0, 0.11), transparent 70%),
+                linear-gradient(180deg, #09090b 0%, #0d0d10 55%, #09090b 100%);
+            background-attachment: fixed;
+        }
+
+        .section-band-alt {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.015) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
         ::selection { background-color: var(--racing-red); color: #ffffff; }
@@ -51,9 +58,9 @@
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
         .input-racing {
-            background-color: #161616;
-            border: 1px solid #262626;
-            border-bottom: 2px solid #333;
+            background-color: #141418;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.18);
             transition: all 0.25s ease;
         }
         .input-racing:focus {
@@ -63,18 +70,18 @@
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body class="bg-site-motorsport antialiased min-h-screen flex flex-col">
 
     <!-- MENU DE NAVIGATION + BOUTON LANGUE -->
     <nav class="fixed top-0 w-full z-50 pointer-events-none">
         <div class="max-w-7xl mx-auto w-full flex justify-end items-center gap-2 sm:gap-3 p-4 md:p-6 md:px-8">
-            <div class="flex gap-3 sm:gap-4 md:gap-8 pointer-events-auto bg-black bg-opacity-60 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl">
+            <div class="flex gap-3 sm:gap-4 md:gap-8 pointer-events-auto bg-[#09090b]/75 p-3 md:p-4 rounded-lg backdrop-blur-md border border-white/10 shadow-xl">
                 <a href="index.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_home">Accueil</a>
                 <a href="about.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_about">À propos</a>
                 <a href="gallery.html" class="nav-link text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_gallery">Galerie</a>
                 <a href="contact.html" class="nav-link active text-white hover:text-red-500 font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase" data-i18n="nav_contact">Contact</a>
             </div>
-            <button id="lang-btn" onclick="toggleLanguage()" class="pointer-events-auto bg-black bg-opacity-60 hover:border-red-600 p-3 md:p-4 rounded-lg backdrop-blur-md border border-gray-800 shadow-xl font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase flex items-center gap-1.5" aria-label="Changer de langue">
+            <button id="lang-btn" onclick="toggleLanguage()" class="pointer-events-auto bg-[#09090b]/75 hover:border-red-600 p-3 md:p-4 rounded-lg backdrop-blur-md border border-white/10 shadow-xl font-racing text-base sm:text-lg md:text-2xl tracking-widest transition-colors uppercase flex items-center gap-1.5" aria-label="Changer de langue">
                 <span id="lang-fr" class="text-red-500">FR</span>
                 <span class="text-gray-600">/</span>
                 <span id="lang-en" class="text-gray-400">EN</span>
@@ -84,64 +91,64 @@
 
     <!-- SECTION CONTACT -->
     <section class="flex-grow pt-36 md:pt-44 pb-20 px-4 sm:px-8 max-w-6xl mx-auto w-full relative z-10 overflow-hidden">
-        
+
         <div class="mb-14 relative pt-10">
-            <div class="text-[3.5rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] font-bold text-gray-400 opacity-5 absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_contact">CONTACT</div>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="contact_heading">Me <span class="text-gray-500">Contacter</span></h1>
+            <div class="text-[3.5rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_contact">CONTACT</div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="contact_heading">Me <span class="text-zinc-500">Contacter</span></h1>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            
+
             <!-- INFORMATIONS & RÉSEAU -->
             <div class="lg:col-span-5 space-y-6">
-                <p class="text-gray-300 text-base md:text-lg font-light leading-relaxed" data-i18n="contact_intro">
+                <p class="text-zinc-300 text-base md:text-lg font-light leading-relaxed" data-i18n="contact_intro">
                     Une demande d'engagement sur un meeting auto ou moto, une collaboration ou une question ? Remplissez le formulaire ci-contre ou rejoignez-moi sur LinkedIn.
                 </p>
 
-                <div class="bg-[#121212] border border-gray-800 border-l-4 border-l-red-600 rounded-xl p-6 space-y-5 shadow-xl">
+                <div class="bg-[#111114]/90 border border-white/10 border-l-4 border-l-red-600 rounded-xl p-6 space-y-5 shadow-xl">
                     <div>
                         <span class="block text-xs uppercase tracking-[0.2em] text-red-500 font-semibold mb-2" data-i18n="lbl_social">Réseau Professionnel</span>
-                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-gray-200 hover:text-white bg-[#161616] hover:bg-red-600 border border-gray-800 hover:border-red-600 px-4 py-2.5 rounded-lg transition-all text-sm font-medium">
+                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 text-zinc-200 hover:text-white bg-[#151519] hover:bg-red-600 border border-white/10 hover:border-red-600 px-4 py-2.5 rounded-lg transition-all text-sm font-medium">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                             <span>LinkedIn — Antoine Lasfargues</span>
                         </a>
                     </div>
 
-                    <div class="border-t border-gray-800 pt-4">
+                    <div class="border-t border-white/10 pt-4">
                         <span class="block text-xs uppercase tracking-[0.2em] text-red-500 font-semibold mb-1" data-i18n="lbl_licenses">Licences</span>
-                        <p class="text-sm text-gray-300">FFSA (Auto) • FFM (Moto)</p>
+                        <p class="text-sm text-zinc-300">FFSA (Auto) • FFM (Moto)</p>
                     </div>
                 </div>
             </div>
 
             <!-- FORMULAIRE DE CONTACT DIRECT VIA /api/contact -->
-            <div class="lg:col-span-7 bg-[#121212] border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+            <div class="lg:col-span-7 bg-[#111114]/90 border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
                 <form id="contact-form" onsubmit="envoyerMessage(event)" class="space-y-5">
                     <input type="checkbox" id="botcheck" name="botcheck" class="hidden" style="display: none;">
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <label for="nom" class="block text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2" data-i18n="form_name">Nom / Prénom</label>
+                            <label for="nom" class="block text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-2" data-i18n="form_name">Nom / Prénom</label>
                             <input id="nom" name="name" type="text" required class="input-racing w-full rounded-lg px-4 py-3 text-white text-sm" data-i18n-placeholder="ph_name" placeholder="Votre nom complet">
                         </div>
                         <div>
-                            <label for="email" class="block text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2" data-i18n="form_email">Votre E-mail</label>
+                            <label for="email" class="block text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-2" data-i18n="form_email">Votre E-mail</label>
                             <input id="email" name="email" type="email" required class="input-racing w-full rounded-lg px-4 py-3 text-white text-sm" data-i18n-placeholder="ph_email" placeholder="vous@exemple.com">
                         </div>
                     </div>
 
                     <div>
-                        <label for="sujet" class="block text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2" data-i18n="form_subject">Sujet</label>
+                        <label for="sujet" class="block text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-2" data-i18n="form_subject">Sujet</label>
                         <input id="sujet" name="subject" type="text" required class="input-racing w-full rounded-lg px-4 py-3 text-white text-sm" data-i18n-placeholder="ph_subject" placeholder="Meeting, disponibilité, partenariat...">
                     </div>
 
                     <div>
-                        <label for="message" class="block text-xs uppercase tracking-widest text-gray-400 font-semibold mb-2" data-i18n="form_message">Message</label>
+                        <label for="message" class="block text-xs uppercase tracking-widest text-zinc-400 font-semibold mb-2" data-i18n="form_message">Message</label>
                         <textarea id="message" name="message" rows="5" required class="input-racing w-full rounded-lg px-4 py-3 text-white text-sm resize-y" data-i18n-placeholder="ph_message" placeholder="Écrivez votre message..."></textarea>
                     </div>
 
                     <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
-                        <button id="submit-btn" type="submit" class="btn-racing bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 shadow-[0_0_20px_rgba(230,0,0,0.4)] self-start shrink-0">
+                        <button id="submit-btn" type="submit" class="btn-racing bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 shadow-[0_0_20px_rgba(230,0,0,0.35)] self-start shrink-0">
                             <span id="submit-text" class="btn-racing-text tracking-widest text-base md:text-lg font-racing whitespace-nowrap" data-i18n="btn_send">ENVOYER LE MESSAGE</span>
                         </button>
                         <p id="form-status" class="text-sm font-medium hidden"></p>
@@ -153,11 +160,11 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-[#070707] border-t border-gray-900 relative z-10">
-        <div class="h-1 w-full bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-70"></div>
+    <footer class="bg-[#070709] border-t border-white/10 relative z-10">
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-red-600/80 to-transparent"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-gray-900">
-                
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/10">
+
                 <!-- IDENTITÉ -->
                 <div class="md:col-span-5 space-y-4">
                     <a href="index.html" class="inline-flex items-center gap-4 group">
@@ -167,7 +174,7 @@
                             <span class="block text-xs uppercase tracking-[0.25em] text-red-500 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
                         </div>
                     </a>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">
                         Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.
                     </p>
                 </div>
@@ -175,7 +182,7 @@
                 <!-- NAVIGATION -->
                 <div class="md:col-span-3 space-y-3">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_nav">Navigation</h3>
-                    <ul class="space-y-2 text-sm text-gray-400">
+                    <ul class="space-y-2 text-sm text-zinc-400">
                         <li><a href="index.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_home">Accueil</a></li>
                         <li><a href="about.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_about">À propos</a></li>
                         <li><a href="gallery.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_gallery">Galerie</a></li>
@@ -187,10 +194,10 @@
                 <div class="md:col-span-4 space-y-4">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_follow">Réseaux & Contact</h3>
                     <div class="flex flex-wrap gap-3">
-                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-lg bg-[#121212] border border-gray-800 hover:border-red-600 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition-all">
+                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-lg bg-[#111114] border border-white/10 hover:border-red-600 hover:bg-red-600 text-zinc-300 hover:text-white flex items-center justify-center transition-all">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                         </a>
-                        <a href="contact.html" aria-label="Contact" class="w-11 h-11 rounded-lg bg-[#121212] border border-gray-800 hover:border-red-600 hover:bg-red-600 text-gray-300 hover:text-white flex items-center justify-center transition-all">
+                        <a href="contact.html" aria-label="Contact" class="w-11 h-11 rounded-lg bg-[#111114] border border-white/10 hover:border-red-600 hover:bg-red-600 text-zinc-300 hover:text-white flex items-center justify-center transition-all">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </a>
                     </div>
@@ -198,9 +205,9 @@
             </div>
 
             <!-- BAS DE FOOTER -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 uppercase tracking-widest">
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 uppercase tracking-widest">
                 <p data-i18n="footer_copy">© 2026 Antoine Lasfargues — Tous droits réservés</p>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-gray-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">
                     Haut de page ↑
                 </button>
             </div>
@@ -215,7 +222,7 @@
                 page_title: "Contact | Antoine LASFARGUES Commissaire",
                 nav_home: "Accueil", nav_about: "À propos", nav_gallery: "Galerie", nav_contact: "Contact",
                 bg_contact: "CONTACT",
-                contact_heading: 'Me <span class="text-gray-500">Contacter</span>',
+                contact_heading: 'Me <span class="text-zinc-500">Contacter</span>',
                 contact_intro: "Une demande d'engagement sur un meeting auto ou moto, une collaboration ou une question ? Remplissez le formulaire ci-contre ou rejoignez-moi sur LinkedIn.",
                 lbl_social: "Réseau Professionnel",
                 lbl_licenses: "Licences",
@@ -242,7 +249,7 @@
                 page_title: "Contact | Antoine LASFARGUES Marshal",
                 nav_home: "Home", nav_about: "About", nav_gallery: "Gallery", nav_contact: "Contact",
                 bg_contact: "CONTACT",
-                contact_heading: 'Get in <span class="text-gray-500">Touch</span>',
+                contact_heading: 'Get in <span class="text-zinc-500">Touch</span>',
                 contact_intro: "Looking to book a marshal for a car or motorcycle event, collaborate, or ask a question? Fill out the form or connect with me on LinkedIn.",
                 lbl_social: "Professional Network",
                 lbl_licenses: "Licenses",
