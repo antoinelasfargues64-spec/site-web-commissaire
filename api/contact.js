@@ -26,10 +26,8 @@ export default async function handler(req, res) {
             }
         });
 
-        const safeName = String(name).replace(/[\r\n"]/g, '').trim();
-
         await transporter.sendMail({
-            from: `"${safeName}" <${process.env.SMTP_USER}>`,
+            from: `"Portfolio Commissaire" <${process.env.SMTP_USER}>`,
             to: 'antoinelasfarguesmarshal@outlook.com',
             replyTo: email,
             subject: subject,
