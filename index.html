@@ -896,6 +896,20 @@
             const lblGrids = en ? 'Categories on track' : 'Les Plateaux en piste';
             const lblLayout = en ? 'Track layout' : 'Caractéristiques du tracé';
 
+            const renderPlateaux = (plateaux) => `
+                <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
+                <div class="space-y-6 mb-8">
+                    ${plateaux.map(p => `
+                        <div>
+                            <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${p.titre}</h5>
+                            <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
+                                ${p.points.map(pt => `<li><strong class="text-zinc-200">${pt.label}</strong> ${pt.texte}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
             if (nomEvent === 'vma') {
                 contentDesc.innerHTML = `
                     <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Classic Championship (VMA)' : 'Championnat de France Classic (VMA)'}</h3>
@@ -912,13 +926,29 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
                         </ul>
                     </div>
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                    <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2 mb-8">
-                        <li><strong class="text-zinc-200">Classic Post Classic & Historic:</strong> ${en ? 'Legendary motorcycles of the past.' : 'Les motos légendaires d\'autrefois.'}</li>
-                        <li><strong class="text-zinc-200">Supersport - Superbike:</strong> ${en ? 'Evolution towards modern machines.' : 'L\'évolution vers les machines modernes.'}</li>
-                        <li><strong class="text-zinc-200">Side Cars:</strong> ${en ? 'The spectacular ballet of riders and passengers.' : 'Le ballet spectaculaire des pilotes et de leurs passagers.'}</li>
-                        <li><strong class="text-zinc-200">Endurance Classic - EEC:</strong> ${en ? 'Old-school long-distance racing.' : 'Des courses de longue haleine à l\'ancienne.'}</li>
-                    </ul>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Classic, Post-Classic & Historic' : 'Classic, Post-Classic & Historique',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Iconic racing motorcycles from past eras competing on track.' : 'Motos de course emblématiques des décennies passées réunies en piste.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Period-correct frames, air or liquid-cooled engines, and strict technical compliance.' : 'Châssis d\'époque, moteurs refroidis par air ou liquide et conformité historique rigoureuse.' }
+                            ]
+                        },
+                        {
+                            titre: 'Supersport - Superbike VMA',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Transition toward higher-displacement racing motorcycles with lively pace.' : 'Passage vers des cylindrées plus affûtées et un rythme de course soutenu.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'High-revving four-stroke engines, tuned suspension, and race-prepared braking.' : 'Moteurs 4-temps à haut régime, suspensions affûtées et freinage préparé piste.' }
+                            ]
+                        },
+                        {
+                            titre: 'Side-Car & Endurance Classic (EEC)',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Spectacular sidecar duos and classic endurance races.' : 'Équipages de side-cars spectaculaires et épreuves d\'endurance à l\'ancienne.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Coordinated weight transfer in sidecars and regularity/endurance reliability.' : 'Coordination pilote/passager sur les transferts de masse et fiabilité en endurance.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -942,12 +972,29 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
                         </ul>
                     </div>
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                    <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2 mb-8">
-                        <li><strong class="text-zinc-200">Promo 600, Promo 1000 & Master:</strong> ${en ? 'The premier amateur racing categories.' : 'Les catégories reines de l\'amateurisme éclairé.'}</li>
-                        <li><strong class="text-zinc-200">Promo A2 & Discovery:</strong> ${en ? 'First steps into motorcycle competition.' : 'Les premiers pas en compétition.'}</li>
-                        <li><strong class="text-zinc-200">Sportwin, Suzuki 8S Cup, Kawasaki ZX-4RR:</strong> ${en ? 'Single-make promotional cups.' : 'Les formules de promotion de marque.'}</li>
-                    </ul>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Promo 1000, Promo 600 & Master' : 'Promo 1000, Promo 600 & Master',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'High-intensity sprint races with large grids and tight pack battles.' : 'Courses sprint à haute intensité avec des plateaux fournis et des duels serrés.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Production-based sportbikes with controlled modifications for fair competition.' : 'Machines sportives de série encadrées par un règlement technique équilibré.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Promo A2 & Promo Discovery' : 'Promo A2 & Promo Découverte',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Dedicated pathways for riders starting out or racing A2-compliant bikes.' : 'Catégories formatrices pour débuter en compétition ou rouler en licence A2.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Accessible, reliable machines focused on racecraft, braking, and lines.' : 'Motos accessibles et fiables favorisant l\'apprentissage des trajectoires et du freinage.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Sportwin & Brand Cups' : 'Sportwin & Coupes de Marque',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Close spec-class racing where rider skill makes the difference.' : 'Courses monotypes disputées où la finesse de pilotage fait la différence.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Twin-cylinder and mid-size sportbikes (such as Sportwin, Suzuki 8S Cup, ZX-4RR).' : 'Bicylindres et sportives de moyenne cylindrée (Sportwin, Suzuki 8S Cup, ZX-4RR).' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -971,13 +1018,29 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM / Moto Club Pau-Arnos</li>
                         </ul>
                     </div>
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                    <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2 mb-8">
-                        <li><strong class="text-zinc-200">Superbike & Supersport:</strong> ${en ? 'The premier class and its feeder series (1000cc and 600cc).' : 'La catégorie reine et son antichambre (1000cc et 600cc).'}</li>
-                        <li><strong class="text-zinc-200">Pre Moto 4 / Moto 4 OGP by Motul:</strong> ${en ? 'Future stars of motorcycle racing.' : 'Les futurs talents du monde de la moto.'}</li>
-                        <li><strong class="text-zinc-200">European Bikes & Yamaha Challenge 700:</strong> ${en ? 'Diversity and close pack battles.' : 'Diversité et baston en peloton.'}</li>
-                        <li><strong class="text-zinc-200">Side Car & FIM Side Car:</strong> ${en ? 'French and World Championships combined.' : 'Le championnat de France et du Monde réunis.'}</li>
-                    </ul>
+                    ${renderPlateaux([
+                        {
+                            titre: 'Superbike & Supersport',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Top-level national solo racing with high speeds and intense battles.' : 'L\'élite nationale solo avec des vitesses élevées et des bagarres très disputées.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000cc and 600cc racing machines with race electronics, high-grip tires, and race braking.' : 'Machines 1000 cm³ et 600 cm³ dotées d\'électronique de course, pneus racing et freinage haute performance.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Moto 4 OGP & Yamaha Challenge 700' : 'Moto 4 OGP & Yamaha Challenge 700',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Young talents stepping up alongside fast, closely matched twin-cylinder grids.' : 'Relève des jeunes pilotes aux côtés de plateaux homogènes à fort rythme.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Lightweight junior race bikes and twin-cylinder 700cc challengers.' : 'Motos de formation légères pour jeunes pilotes et machines bicylindres 700 cm³.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Side-Car & FIM Side-Car World Championship' : 'Side-Car & Mondial Side-Car FIM',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'International-caliber sidecar racing with extreme cornering speeds.' : 'Courses de side-cars de niveau mondial avec des passages en courbe saisissants.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Low-slung chassis, high-output engines, and active passenger positioning.' : 'Châssis ras du bitume, motorisations puissantes et engagement physique constant du passager.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1007,6 +1070,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: 'Roadster Cup',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Naked bikes pushed to the limit in lively sprint and endurance formats.' : 'Roadsters engagés à pleine attaque sur des formats dynamiques.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Wide handlebars for strong leverage and direct wind exposure on straightaways.' : 'Grand guidon offrant un fort bras de levier et une prise au vent marquée en ligne droite.' }
+                            ]
+                        },
+                        {
+                            titre: 'Promotion Cup & 1-Hour Endurance',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Tactical endurance stints paired with fast-paced sprint heats.' : 'Relais d\'endurance d\'une heure associés à des manches de vitesse.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Tire management, fuel/pit strategy, and consistent lap times.' : 'Gestion des pneumatiques, stratégie de relais et régularité chronométrique.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1039,6 +1118,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Club Moto Pau-Arnos</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: 'CLNA (Championnat de Ligue Nouvelle-Aquitaine)',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Regional championship races bringing together local and visiting riders.' : 'Épreuves de championnat régional réunissant pilotes locaux et visiteurs.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Diverse motorcycle classes tuned for the technical elevation changes of Pau-Arnos.' : 'Catégories variées adaptées aux dénivelés et enchaînements techniques de Pau-Arnos.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Sprint & Endurance Formats' : 'Formats Vitesse & Endurance',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Short sprints and multi-hour endurance battles across the weekend.' : 'Courses courtes nerveuses et formats d\'endurance répartis sur le week-end.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Braking stability under elevation drops and consistent pace over stints.' : 'Stabilité au freinage en dévers et régularité sur la durée des relais.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1062,23 +1157,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA & FranceRoutes</li>
                         </ul>
                     </div>
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                    <div class="space-y-6 mb-8">
-                        <div>
-                            <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${en ? 'French Truck Championship' : 'Championnat de France Camions'}</h5>
-                            <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
-                                <li><strong class="text-zinc-200">${en ? 'Specs:' : 'Technique :'}</strong> ${en ? '5.3 tons minimum weight, 1000–1200 hp turbodiesel engines.' : 'Poids minimum 5,3 tonnes. Moteurs turbodiesel 1000 à 1200 ch.'}</li>
-                                <li><strong class="text-zinc-200">${en ? 'Safety:' : 'Sécurité :'}</strong> ${en ? 'Speed limited to 160 km/h, water-cooled brakes.' : 'Vitesse bridée à 160 km/h. Refroidissement des freins à eau.'}</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">Legends Cars Cup</h5>
-                            <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
-                                <li><strong class="text-zinc-200">${en ? 'Concept:' : 'Concept :'}</strong> ${en ? '5/8-scale replicas of 1930s/40s American classics.' : 'Répliques de vieilles gloires américaines des années 30/40.'}</li>
-                                <li><strong class="text-zinc-200">${en ? 'Specs:' : 'Technique :'}</strong> ${en ? 'Ultra-light (480 kg), Yamaha 3-cylinder motorcycle engines (~140 hp).' : 'Ultra-légers (480 kg), moteurs de moto Yamaha 3 cylindres (~140 ch).'}</li>
-                            </ul>
-                        </div>
-                    </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'French Truck Championship' : 'Championnat de France Camions',
+                            points: [
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '5.3 tons minimum weight, 1000–1200 hp turbodiesel engines.' : 'Poids minimum 5,3 tonnes. Moteurs turbodiesel 1000 à 1200 ch.' },
+                                { label: en ? 'Safety:' : 'Sécurité :', texte: en ? 'Speed limited to 160 km/h, water-cooled brakes.' : 'Vitesse bridée à 160 km/h. Refroidissement des freins à eau.' }
+                            ]
+                        },
+                        {
+                            titre: 'Legends Cars Cup',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? '5/8-scale replicas of 1930s/40s American classics.' : 'Répliques de vieilles gloires américaines des années 30/40.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Ultra-light (480 kg), Yamaha 3-cylinder motorcycle engines (~140 hp).' : 'Ultra-légers (480 kg), moteurs de moto Yamaha 3 cylindres (~140 ch).' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/albi.png" alt="Albi" class="w-full max-w-sm object-contain">
@@ -1113,6 +1207,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Peter Auto</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'VHC & Prototypes' : 'VHC & Prototypes',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic competition cars and closed-top/open prototypes from motorsport\'s golden eras.' : 'Voitures historiques de compétition et prototypes emblématiques des grandes heures du sport auto.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Carbureted or fuel-injected classic engines, manual gearboxes, and period chassis setups.' : 'Mécaniques d\'époque à carburateurs ou injection, boîtes manuelles et réglages châssis historiques.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Regularity (Régularité)' : 'Régularité',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Precision driving against target average speeds rather than raw top speed.' : 'Pilotage de précision basé sur le respect d\'une moyenne cible plutôt que la vitesse brute.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Tripmaster calibration, split-time discipline, and smooth throttle control.' : 'Calibration des instruments de mesure, respect des temps intermédiaires et souplesse de conduite.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1134,6 +1244,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA / ASAC Basco-Béarnais</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: 'GT, Prototypes & TwinCup',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'High-powered GT/proto machines alongside compact, spirited TwinCup cars.' : 'Autos GT et prototypes véloces aux côtés des petits modèles TwinCup très animés.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Aerodynamics and high power-to-weight ratios on one side, agility and momentum on the other.' : 'Aéro et rapport poids/puissance élevés d\'un côté, agilité et vitesse de passage de l\'autre.' }
+                            ]
+                        },
+                        {
+                            titre: en ? 'Single-Seaters (Monoplaces)' : 'Monoplaces',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Open-wheel sprint races demanding sharp braking and late turn-in precision.' : 'Courses de monoplaces exigeant un freinage chirurgical et une grande précision de placement.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Exposed wheels, lightweight tubular/monocoque chassis, and direct steering feedback.' : 'Roues découvertes, châssis légers et ressenti direct du train avant.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1154,6 +1280,22 @@
                             <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: 'Caterham Series',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Ultra-competitive pack racing with constant overtaking and slipstream battles.' : 'Courses en paquet très disputées avec dépassements fréquents et jeux d\'aspiration.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Featherweight chassis, rear-wheel drive, and no ABS or traction control.' : 'Poids plume, propulsion et absence d\'aides électroniques imposant un dosage fin.' }
+                            ]
+                        },
+                        {
+                            titre: 'Open Formula',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Multi-spec open-wheel racing bringing together diverse formula cars.' : 'Plateau ouvert de monoplaces réunissant plusieurs générations et motorisations.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'High cornering speeds, mechanical grip, and quick sequential or H-pattern shifts.' : 'Vitesses de passage en courbe élevées, grip mécanique et passages de rapports rapides.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
@@ -1176,6 +1318,15 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> ASAC Basco-Béarnais</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Street Circuit Formula & Touring Grids' : 'Monoplaces & Tourisme Urbain',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'High-stakes city racing bordered by walls, curbs, and park chicanes.' : 'Courses urbaines engagées entre rails, bordures et chicanes au cœur de la ville.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Stiff street setups for bump absorption and zero-margin commitment on exits.' : 'Réglages adaptés aux bosses urbaines et engagement maximal à la réaccélération.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-ville.jpg" alt="Pau Street Circuit" class="w-full max-w-sm object-contain">
@@ -1198,6 +1349,15 @@
                             <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> ASAC Basco-Béarnais & HVM Racing</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Historic Single-Seaters & GT/Touring' : 'Monoplaces Historiques & GT/Tourisme',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Classic formula cars and GT/touring legends echoing past Pau Grand Prix editions.' : 'Monoplaces d\'époque et GT/tourisme rappelant les grandes heures du Grand Prix de Pau.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Period-spec tires, classic suspension geometry, and authentic mechanical soundscapes.' : 'Pneumatiques historiques, géométries d\'origine et sonorités mécaniques authentiques.' }
+                            ]
+                        }
+                    ])}
                     <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
                     <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
                         <img src="map_circuits/Pau-ville.jpg" alt="Pau Street Circuit" class="w-full max-w-sm object-contain">
@@ -1218,6 +1378,15 @@
                             <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Saint-Émilion (Gironde) ${btnCarte('Saint-Emilion, Gironde')}</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Pre-War Racing & Sport Cars (1920s–1930s)' : 'Voitures de Course & Sport d\'Avant-Guerre (1920-30)',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Rare pre-war racing and sports cars such as Bugatti, Amilcar, and Delage.' : 'Modèles d\'avant-guerre emblématiques (Bugatti, Amilcar, Delage) en démonstration et course.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Cable or rod-actuated brakes, narrow tires, leaf-spring suspension, and manual advance controls.' : 'Freins à câbles ou tringles, pneus étroits, suspensions à lames et avance à l\'allumage.' }
+                            ]
+                        }
+                    ])}
                 `;
                 contentPhoto.innerHTML = prepGallery;
             }
@@ -1234,6 +1403,15 @@
                             <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Orthez ${btnCarte('Orthez, France')}</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'French Cross-Country Rally Grids' : 'Plateaux Championnat de France Tout-Terrain',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Off-road rally stages over changing dirt, gravel, and ruts around Orthez.' : 'Spéciales tout-terrain sur terre, gravier et ornières autour d\'Orthez.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Long-travel suspension, underbody skid plates, and high-clearance off-road tires.' : 'Débattements de suspension importants, protections de soubassement et pneus terre.' }
+                            ]
+                        }
+                    ])}
                 `;
                 contentPhoto.innerHTML = prepGallery;
             }
@@ -1250,6 +1428,15 @@
                             <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Lanne-en-Barétous, Aramits ${btnCarte('Lanne-en-Baretous')}</li>
                         </ul>
                     </div>
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Barétous Valley Off-Road Stages' : 'Spéciales Tout-Terrain de la Vallée du Barétous',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Technical off-road stages blending tight bends, crests, and foothill tracks.' : 'Spéciales techniques mêlant relances serrées, cassures et pistes de piémont.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Reinforced axles, shock damping endurance, and precise pace-note reading.' : 'Trains roulants renforcés, endurance des amortisseurs et lecture précise des notes.' }
+                            ]
+                        }
+                    ])}
                 `;
                 contentPhoto.innerHTML = prepGallery;
             }
