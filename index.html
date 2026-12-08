@@ -14,7 +14,6 @@
         window.scrollTo(0, 0);
     </script>
     <style>
-       <style>
         :root {
             --racing-red: #e60000;
             --racing-red-glow: rgba(230, 0, 0, 0.55);
@@ -104,7 +103,44 @@
             backface-visibility: hidden;
             transform: translateZ(0);
         }
-    </style>
+
+        .site-footer {
+            background-color: #070709;
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            position: relative;
+            z-index: 10;
+        }
+
+        .site-footer-accent-line {
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(230, 0, 0, 0.85) 50%, transparent 100%);
+        }
+
+        .site-footer .font-racing {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .footer-social-btn {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.5rem;
+            background-color: #111114;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #d4d4d8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .footer-social-btn:hover {
+            background-color: #e60000;
+            border-color: #e60000;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 <body class="bg-site-motorsport antialiased">
@@ -167,7 +203,7 @@
             <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header 1.jpg');"></div>
             <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header 2.jpg');"></div>
             <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header 3.jpg');"></div>
-            <div class="absolute inset-0 sunset-hero-overlay"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
 
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
@@ -191,11 +227,11 @@
     <section id="gallery-preview" class="pt-24 pb-16 px-4 sm:px-8 max-w-5xl mx-auto relative z-10 border-b border-white/10 overflow-hidden">
         <div class="mb-12 relative flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="relative pt-10">
-                <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.05] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">GALLERY</div>
-                <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="gallery_title">Action <span class="text-zinc-300">en piste</span></h2>
+                <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">GALLERY</div>
+                <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="gallery_title">Action <span class="text-zinc-500">en piste</span></h2>
             </div>
 
-            <a href="gallery.html" class="btn-racing bg-[#111114]/90 border border-white/15 hover:bg-red-600 text-white font-bold py-2 md:py-3 px-6 md:px-8 shadow-[0_0_15px_rgba(0,0,0,0.45)] inline-block mb-2 self-start md:self-auto">
+            <a href="gallery.html" class="btn-racing bg-red-600 text-white font-bold py-2 md:py-3 px-6 md:px-8 shadow-[0_0_15px_rgba(230,0,0,0.4)] inline-block mb-2 self-start md:self-auto">
                 <span class="btn-racing-text tracking-widest text-base md:text-lg font-racing" data-i18n="btn_view_gallery">VOIR TOUTE LA GALERIE</span>
             </a>
         </div>
@@ -207,19 +243,19 @@
     <section id="about-teaser" class="py-20 px-4 sm:px-8 relative z-10 section-band-alt overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="mb-12 relative pt-10">
-                <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.05] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_official">OFFICIEL</div>
-                <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="about_title">À propos <span class="text-zinc-300">d'Antoine</span></h2>
+                <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_official">OFFICIEL</div>
+                <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="about_title">À propos <span class="text-zinc-500">d'Antoine</span></h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center animate-on-scroll">
                 <div class="md:col-span-5 relative">
-                    <div class="aspect-[3/4] bg-[#141418]/90 border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+                    <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
                         <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
-                    <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-white/50 -z-10"></div>
+                    <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
 
-                <div class="md:col-span-7 space-y-6 text-zinc-200 font-light leading-relaxed">
+                <div class="md:col-span-7 space-y-6 text-zinc-300 font-light leading-relaxed">
                     <p class="text-base md:text-lg" data-i18n-html="teaser_p1">
                         Tombé dans la marmite du sport automobile dès l'âge de 4 ans au Grand Prix de Pau, ma passion n'a cessé de grandir. De simple spectateur, je suis passé de l'autre côté de la barrière pour devenir <strong class="text-white">Commissaire de Piste</strong>.
                     </p>
@@ -230,7 +266,7 @@
                         De l'adrénaline des départs en peloton à la gestion des incidents de course, chaque meeting exige rigueur, réactivité et sang-froid.
                     </p>
                     <div class="pt-4 text-center md:text-left">
-                        <a href="about.html" class="btn-racing bg-[#111114]/90 border border-white/15 hover:bg-white hover:text-black text-white font-bold py-3 px-8 shadow-[0_0_15px_rgba(0,0,0,0.45)] inline-block">
+                        <a href="about.html" class="btn-racing bg-white hover:bg-zinc-200 text-black font-bold py-3 px-8 shadow-[0_0_15px_rgba(255,255,255,0.2)] inline-block">
                             <span class="btn-racing-text tracking-widest text-base md:text-lg font-racing" data-i18n="btn_discover">DÉCOUVRIR MON PARCOURS</span>
                         </a>
                     </div>
@@ -242,18 +278,18 @@
     <!-- SECTION EXPÉRIENCE (PALMARÈS) -->
     <section id="experience" class="py-16 px-4 sm:px-8 max-w-5xl mx-auto min-h-screen relative z-10 overflow-hidden">
         <div class="mb-20 relative pt-12">
-            <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.05] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">TRACK RECORD</div>
-            <h2 class="text-5xl md:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white" data-i18n-html="exp_title">Palmarès <span class="text-zinc-300">& Épreuves</span></h2>
+            <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">TRACK RECORD</div>
+            <h2 class="text-5xl md:text-6xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white" data-i18n-html="exp_title">Palmarès <span class="text-zinc-500">& Épreuves</span></h2>
         </div>
 
         <div id="palmares-auto">
             <!-- 2026 -->
             <div class="mb-24">
                 <div class="flex items-center gap-4 md:gap-6 mb-12">
-                    <h3 class="text-5xl sm:text-7xl font-bold text-white font-racing tracking-wider m-0">2026</h3>
-                    <div class="h-px bg-white/20 flex-grow"></div>
+                    <h3 class="text-5xl sm:text-7xl font-bold text-red-600 font-racing tracking-wider m-0">2026</h3>
+                    <div class="h-px bg-white/10 flex-grow"></div>
                 </div>
-                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/15">
+                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/10">
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('albi')">
                         <div class="absolute w-3 h-3 bg-red-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 shadow-[0_0_10px_rgba(230,0,0,1)]"></div>
@@ -270,7 +306,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('vma')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_vma">29 - 30 Août</p>
@@ -284,7 +320,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('promosport')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_promo">25 - 26 Juillet</p>
@@ -298,7 +334,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('fsbk')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_fsbk">19, 20 & 21 Juin</p>
@@ -312,7 +348,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('trophee_arnos')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_arnos">23 - 24 Mai</p>
@@ -326,7 +362,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Tour Auto 2026')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_tour26">8 Mai</p>
@@ -340,7 +376,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('werc')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_werc">2 - 3 Mai</p>
@@ -354,7 +390,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Coupe de France des Circuits')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cfc26">18 - 19 Avril</p>
@@ -369,7 +405,7 @@
                     </div>
 
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Caterham & Open Formula')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cat26">28 - 29 Mars</p>
@@ -388,12 +424,12 @@
             <!-- 2025 -->
             <div class="mb-24">
                 <div class="flex items-center gap-4 md:gap-6 mb-12">
-                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-200 font-racing tracking-wider m-0">2025</h3>
-                    <div class="h-px bg-white/20 flex-grow"></div>
+                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-400 font-racing tracking-wider m-0">2025</h3>
+                    <div class="h-px bg-white/10 flex-grow"></div>
                 </div>
-                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/15">
+                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/10">
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('GP de Saint-Émilion')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_ste">27 Juin</p>
@@ -410,12 +446,12 @@
             <!-- 2024 -->
             <div class="mb-24">
                 <div class="flex items-center gap-4 md:gap-6 mb-12">
-                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-200 font-racing tracking-wider m-0">2024</h3>
-                    <div class="h-px bg-white/20 flex-grow"></div>
+                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-400 font-racing tracking-wider m-0">2024</h3>
+                    <div class="h-px bg-white/10 flex-grow"></div>
                 </div>
-                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/15">
+                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/10">
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Caterham Cup 2024')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cat24">20 - 21 Avril</p>
@@ -428,7 +464,7 @@
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Tour Auto 2024')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_tour24">17 Avril</p>
@@ -446,12 +482,12 @@
             <!-- 2023 -->
             <div class="mb-24">
                 <div class="flex items-center gap-4 md:gap-6 mb-12">
-                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-200 font-racing tracking-wider m-0">2023</h3>
-                    <div class="h-px bg-white/20 flex-grow"></div>
+                    <h3 class="text-5xl sm:text-7xl font-bold text-zinc-400 font-racing tracking-wider m-0">2023</h3>
+                    <div class="h-px bg-white/10 flex-grow"></div>
                 </div>
-                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/15">
+                <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/10">
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Rallye d\'Orthez 2023')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_orthez">4 - 6 août</p>
@@ -460,7 +496,7 @@
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Rallye du Barétous 2023')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_baretous">16 - 18 juin</p>
@@ -469,7 +505,7 @@
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Pau GP Classic 2023')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_classic">19 - 21 Mai</p>
@@ -478,7 +514,7 @@
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Pau GP 2023')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_gp">12 - 14 Mai</p>
@@ -487,7 +523,7 @@
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Coupe de France des Circuits')">
-                        <div class="absolute w-3 h-3 bg-zinc-400 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
+                        <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cfc23">15 - 16 avril</p>
@@ -501,10 +537,11 @@
         </div>
     </section>
 
-    <!-- FOOTER (BANDEAU DÉGRADÉ ORANGÉ / MAGENTA) -->
-    <footer class="sunset-footer relative z-10 text-white">
+    <!-- FOOTER (STYLE RACING ÉPURÉ) -->
+    <footer class="site-footer">
+        <div class="site-footer-accent-line"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/10">
 
                 <!-- IDENTITÉ -->
                 <div class="md:col-span-5 space-y-4">
@@ -512,10 +549,10 @@
                         <img src="logo_onglet/logo_onglet_dark.png" alt="Logo Antoine Lasfargues" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                         <div>
                             <span class="block font-racing text-3xl font-bold tracking-wider text-white leading-none">ANTOINE LASFARGUES</span>
-                            <span class="block text-xs uppercase tracking-[0.25em] text-white/90 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
+                            <span class="block text-xs uppercase tracking-[0.25em] text-red-500 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
                         </div>
                     </a>
-                    <p class="text-white/90 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">
                         Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.
                     </p>
                 </div>
@@ -523,11 +560,11 @@
                 <!-- NAVIGATION -->
                 <div class="md:col-span-3 space-y-3">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_nav">Navigation</h3>
-                    <ul class="space-y-2 text-sm text-white/90">
-                        <li><a href="index.html" class="hover:text-black transition-colors uppercase tracking-wider font-medium" data-i18n="nav_home">Accueil</a></li>
-                        <li><a href="about.html" class="hover:text-black transition-colors uppercase tracking-wider font-medium" data-i18n="nav_about">À propos</a></li>
-                        <li><a href="gallery.html" class="hover:text-black transition-colors uppercase tracking-wider font-medium" data-i18n="nav_gallery">Galerie</a></li>
-                        <li><a href="contact.html" class="hover:text-black transition-colors uppercase tracking-wider font-medium" data-i18n="nav_contact">Contact</a></li>
+                    <ul class="space-y-2 text-sm text-zinc-400">
+                        <li><a href="index.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_home">Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_about">À propos</a></li>
+                        <li><a href="gallery.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_gallery">Galerie</a></li>
+                        <li><a href="contact.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_contact">Contact</a></li>
                     </ul>
                 </div>
 
@@ -535,10 +572,10 @@
                 <div class="md:col-span-4 space-y-4">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_follow">Réseaux & Contact</h3>
                     <div class="flex flex-wrap gap-3">
-                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-lg bg-[#09090b]/45 border border-white/25 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all">
+                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-btn">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                         </a>
-                        <a href="contact.html" aria-label="Contact" class="w-11 h-11 rounded-lg bg-[#09090b]/45 border border-white/25 hover:bg-white text-white hover:text-black flex items-center justify-center transition-all">
+                        <a href="contact.html" aria-label="Contact" class="footer-social-btn">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         </a>
                     </div>
@@ -546,9 +583,9 @@
             </div>
 
             <!-- BAS DE FOOTER -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/85 uppercase tracking-widest">
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 uppercase tracking-widest">
                 <p data-i18n="footer_copy">© 2026 Antoine Lasfargues — Tous droits réservés</p>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-white hover:text-black transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">
                     Haut de page ↑
                 </button>
             </div>
@@ -623,15 +660,15 @@
                 nav_home: "Accueil", nav_about: "À propos", nav_gallery: "Galerie", nav_contact: "Contact",
                 tab_specs: "FICHE TECHNIQUE", tab_gallery: "GALERIE PHOTO", btn_close: "FERMER",
                 hero_subtitle: "Commissaire de piste international FFSA & FFM",
-                gallery_title: 'Action <span class="text-zinc-300">en piste</span>',
+                gallery_title: 'Action <span class="text-zinc-500">en piste</span>',
                 btn_view_gallery: "VOIR TOUTE LA GALERIE",
                 bg_official: "OFFICIEL",
-                about_title: 'À propos <span class="text-zinc-300">d\'Antoine</span>',
+                about_title: 'À propos <span class="text-zinc-500">d\'Antoine</span>',
                 teaser_p1: 'Tombé dans la marmite du sport automobile dès l\'âge de 4 ans au Grand Prix de Pau, ma passion n\'a cessé de grandir. De simple spectateur, je suis passé de l\'autre côté de la barrière pour devenir <strong class="text-white">Commissaire de Piste</strong>.',
                 teaser_p2: "Aujourd'hui, j'officie sur les circuits de France (Licence FFSA) pour assurer la sécurité des pilotes et le bon déroulement des épreuves automobiles. Récemment, grâce aux réseaux sociaux, j'ai également élargi mon horizon en découvrant le monde fascinant des compétitions motos (Licence FFM).",
                 teaser_p3: "De l'adrénaline des départs en peloton à la gestion des incidents de course, chaque meeting exige rigueur, réactivité et sang-froid.",
                 btn_discover: "DÉCOUVRIR MON PARCOURS",
-                exp_title: 'Palmarès <span class="text-zinc-300">& Épreuves</span>',
+                exp_title: 'Palmarès <span class="text-zinc-500">& Épreuves</span>',
                 date_albi: "9 - 10 Octobre", title_albi: "Grand Prix Camions d'Albi", tag_trucks: "CF Camions",
                 date_vma: "29 - 30 Août", title_vma: "Championnat de France Classic (VMA)", tag_classic: "Classic & Historique",
                 date_promo: "25 - 26 Juillet", title_promo: "Coupes de France Promosport", tag_discovery: "Promo Découverte",
@@ -657,15 +694,15 @@
                 nav_home: "Home", nav_about: "About", nav_gallery: "Gallery", nav_contact: "Contact",
                 tab_specs: "TECHNICAL SHEET", tab_gallery: "PHOTO GALLERY", btn_close: "CLOSE",
                 hero_subtitle: "International Track Marshal FFSA & FFM",
-                gallery_title: 'Track <span class="text-zinc-300">Action</span>',
+                gallery_title: 'Track <span class="text-zinc-500">Action</span>',
                 btn_view_gallery: "VIEW FULL GALLERY",
                 bg_official: "OFFICIAL",
-                about_title: 'About <span class="text-zinc-300">Antoine</span>',
+                about_title: 'About <span class="text-zinc-500">Antoine</span>',
                 teaser_p1: 'Immersed in motorsport since the age of 4 at the Pau Grand Prix, my passion has never stopped growing. From a simple spectator, I crossed over to the other side of the barrier to become a <strong class="text-white">Track Marshal</strong>.',
                 teaser_p2: "Today, I officiate on circuits across France (FFSA License) to ensure driver safety and the smooth running of car racing events. Recently, through social media, I also expanded my horizons into the fascinating world of motorcycle racing (FFM License).",
                 teaser_p3: "From the adrenaline of pack starts to managing race incidents, every race weekend demands precision, responsiveness, and composure.",
                 btn_discover: "DISCOVER MY JOURNEY",
-                exp_title: 'Track Record <span class="text-zinc-300">& Events</span>',
+                exp_title: 'Track Record <span class="text-zinc-500">& Events</span>',
                 date_albi: "October 9 - 10", title_albi: "Albi Truck Grand Prix", tag_trucks: "French Truck Champ.",
                 date_vma: "August 29 - 30", title_vma: "French Classic Championship (VMA)", tag_classic: "Classic & Historic",
                 date_promo: "July 25 - 26", title_promo: "French Promosport Cups", tag_discovery: "Discovery Cup",
