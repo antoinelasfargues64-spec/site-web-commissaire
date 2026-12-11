@@ -184,9 +184,9 @@
     <!-- HERO -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#09090b]">
         <div id="hero-slider" class="absolute inset-0 z-0">
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.png');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.png');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.png');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.jpg');"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
@@ -229,7 +229,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center animate-on-scroll">
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/about.png" alt="Antoine - Track Marshal" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -529,34 +529,42 @@
     </footer>
 
     <script>
-        // Catalogue centralisé (100 % .png, sans vidéos ; 4_ans.png exclu ici et réservé à about.html)
+        // Catalogue centralisé (.jpg par défaut avec repli .png, sans vidéos ; 4_ans.jpg exclu et réservé à about.html)
         const mediaCatalog = [
-            { type: 'img', src: 'photos_arnos1/arnos1.png', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_arnos3/arnos14.png', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
-            ...['nogaro1_2.png', 'nogaro2.png', 'nogaro3.png', 'nogaro17.png', 'nogaro18.png', 'nogaro19.png', 'nogaro20.png', 'nogaro21.png', 'nogaro22.png'].map((f, i) => ({
+            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
+            ...['nogaro1_2.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
             })),
             { type: 'img', src: 'photos_pau/pau1.png', alt: 'Alfa Romeo Giulia FIA ETCR - Pau', places: ['home', 'gallery'] },
-            ...['stemilion1.png', 'stemilion2.png', 'stemilion3.png', 'stemilion4.png', 'stemilion5.png', 'stemilion6.png', 'stemilion7.png', 'stemilion8.png', 'stemilion9.png'].map((f, i) => ({
-                type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
+            ...['stemilion1.jpg', 'stemilion2.jpg', 'stemilion3.jpg', 'stemilion4.jpg', 'stemilion5.jpg', 'stemilion6.jpg', 'stemilion7.jpg', 'stemilion8.jpg', 'stemilion9.jpg'].map((f, i) => ({
+                type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery', 'stemilion']
             })),
-            { type: 'img', src: 'photos_tour-auto/tourauto1.png', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_tour-auto/tourauto2.png', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
-            ...['albi1.png', 'albi2.png', 'albi3.png'].map((f, i) => ({
+            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
+            ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
                 type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
             })),
-            { type: 'img', src: 'photos-motos/départ-fsbk.png', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
-            { type: 'img', src: 'photos_commissaire/header 1.png', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 2.png', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 3.png', alt: 'Panneau SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/about.png', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
+            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
+            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
         ];
 
         function handleImgFallback(img) {
-            if (!img.dataset.triedJpg && img.src.toLowerCase().endsWith('.png')) {
-                img.dataset.triedJpg = '1';
-                img.src = img.src.slice(0, -4) + '.jpg';
-                return;
+            if (!img.dataset.triedAlt) {
+                const lower = img.src.toLowerCase();
+                if (lower.endsWith('.jpg')) {
+                    img.dataset.triedAlt = '1';
+                    img.src = img.src.slice(0, -4) + '.png';
+                    return;
+                }
+                if (lower.endsWith('.png')) {
+                    img.dataset.triedAlt = '1';
+                    img.src = img.src.slice(0, -4) + '.jpg';
+                    return;
+                }
             }
             const card = img.closest('.media-container, .gallery-card, .aspect-\\[3\\/4\\], .aspect-\\[4\\/3\\], .mb-6');
             if (card) card.style.display = 'none';
@@ -755,7 +763,7 @@
             const srcClique = imgClique ? (imgClique.getAttribute('src') || imgClique.src) : '';
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
             const lbImg = document.getElementById('lightbox-img');
-            delete lbImg.dataset.triedJpg;
+            delete lbImg.dataset.triedAlt;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
             lbImg.classList.remove('hidden');
             const lb = document.getElementById('lightbox');
@@ -768,7 +776,7 @@
         function naviguerImage(dir) {
             indexMediaActuel = (indexMediaActuel + dir + galerieActuelle.length) % galerieActuelle.length;
             const lbImg = document.getElementById('lightbox-img');
-            delete lbImg.dataset.triedJpg;
+            delete lbImg.dataset.triedAlt;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
         }
         function fermerImage() {
@@ -791,86 +799,354 @@
             `).join('')}</div>`;
         }
 
+        function getMeetingPhotos(placeKey) {
+            return mediaCatalog.filter(m => Array.isArray(m.places) && m.places.includes(placeKey));
+        }
+
         function ouvrirMeeting(nomEvent) {
             currentMeetingOpen = nomEvent;
             const alertBox = document.getElementById('alert-box');
             const alertOverlay = document.getElementById('alert-overlay');
             const contentDesc = document.getElementById('content-desc');
             const contentPhoto = document.getElementById('content-photo');
+            const btnPhoto = document.getElementById('btn-tab-photo');
             const en = currentLang === 'en';
+
+            btnPhoto.classList.remove('hidden');
             changerOnglet('desc');
 
             const mapLabel = en ? 'Map' : 'Plan';
-            const btnCarte = (lieu) => `<button onclick="ouvrirCarte('${lieu}')" class="ml-2 bg-[#18181d] hover:bg-red-600 text-white text-xs py-1 px-2.5 rounded border border-white/10 transition-colors inline-flex items-center gap-1 mt-1 md:mt-0 align-middle">${mapLabel}</button>`;
+            const btnCarte = (lieu) => `<button onclick="ouvrirCarte('${lieu}')" class="ml-2 bg-[#18181d] hover:bg-red-600 text-white text-xs py-1 px-2.5 rounded border border-white/10 transition-colors inline-flex items-center gap-1 mt-1 md:mt-0 align-middle"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg> ${mapLabel}</button>`;
             const prepGallery = `<div class="text-center py-20 bg-[#151519] border border-white/10 rounded-xl"><span class="text-5xl mb-4 block">📸</span><p class="text-zinc-400 font-bold uppercase">${en ? 'Gallery coming soon' : 'Galerie en préparation'}</p></div>`;
+
             const lblSpecs = en ? 'TECHNICAL SHEET' : 'FICHE TECHNIQUE';
+            const lblDates = en ? 'Dates:' : 'Dates :';
+            const lblLoc = en ? 'Location:' : 'Lieu :';
+            const lblTrack = en ? 'Track:' : 'Tracé :';
+            const lblOrg = en ? 'Organizer:' : 'Organisateur :';
             const lblGrids = en ? 'Categories on track' : 'Les Plateaux en piste';
             const lblLayout = en ? 'Track layout' : 'Caractéristiques du tracé';
 
             const renderPlateaux = (plateaux) => `
                 <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                <div class="space-y-6 mb-8">${plateaux.map(p => `
-                    <div>
-                        <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${p.titre}</h5>
-                        <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
-                            ${p.points.map(pt => `<li><strong class="text-zinc-200">${pt.label}</strong> ${pt.texte}</li>`).join('')}
+                <div class="space-y-6 mb-8">
+                    ${plateaux.map(p => `
+                        <div>
+                            <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${p.titre}</h5>
+                            <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
+                                ${p.points.map(pt => `<li><strong class="text-zinc-200">${pt.label}</strong> ${pt.texte}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            const renderTrace = (src, alt) => `
+                <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
+                <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
+                    <img src="${encodeURI(src)}" alt="${alt}" onerror="handleImgFallback(this)" class="w-full max-w-sm object-contain">
+                </div>
+            `;
+
+            const setPhotosFromPlace = (placeKey) => {
+                const items = getMeetingPhotos(placeKey);
+                contentPhoto.innerHTML = items.length ? renderPhotoCards(items) : prepGallery;
+            };
+
+            if (nomEvent === 'GP de Saint-Émilion') {
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Saint-Émilion Pre-War GP' : 'GP avant-guerre de Saint-Émilion'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'Heritage gathering dedicated to pre-war racing and sport automobiles (Bugatti, Amilcar, Delage) in the heart of Saint-Émilion.' : 'Rassemblement patrimonial consacré aux automobiles de course et sport d\'avant-guerre (Bugatti, Amilcar, Delage) au cœur de Saint-Émilion.'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'June 27, 2025' : '27 Juin 2025'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Saint-Émilion (Gironde) ${btnCarte('Saint-Emilion, Gironde')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFVE / Organisation locale</li>
                         </ul>
                     </div>
-                `).join('')}</div>`;
-
-            if (nomEvent === 'albi') {
+                    ${renderPlateaux([
+                        {
+                            titre: en ? 'Racing & Sport 1920–1930' : 'Course / Sport 1920–1930',
+                            points: [
+                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Pre-war cars displayed and driven in dedicated heritage sessions.' : 'Voitures d\'avant-guerre présentées et évoluant sur des sessions dédiées.' },
+                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Narrow chassis, period suspensions, and mechanical brakes.' : 'Châssis étroits, suspensions d\'époque et freinage mécanique.' }
+                            ]
+                        }
+                    ])}
+                `;
+                setPhotosFromPlace('stemilion');
+            }
+            else if (nomEvent === 'albi') {
                 contentDesc.innerHTML = `
                     <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Albi Truck Grand Prix 2026' : "Grand Prix Camions d'Albi 2026"}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'Finale of the French Truck Racing Championship alongside Legends Cars Cup.' : 'Finale du Championnat de France Camions avec la Legends Cars Cup.'}
+                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
-                        <p class="text-zinc-400 text-sm">Circuit d'Albi ${btnCarte('Circuit d Albi, Le Sequestre')}</p>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'October 9 - 10, 2026' : '9 et 10 Octobre 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit d'Albi, Le Séquestre ${btnCarte('Circuit d Albi, Le Sequestre')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,565 meters / 14 turns' : '3 565 mètres / 14 virages'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA & FranceRoutes</li>
+                        </ul>
                     </div>
                     ${renderPlateaux([
-                        { titre: 'Championnat de France Camions', points: [{ label: 'Technique :', texte: 'Poids minimum 5,3 tonnes, turbodiesel 1000–1200 ch, bridé à 160 km/h.' }] },
-                        { titre: 'Legends Cars Cup', points: [{ label: 'Technique :', texte: '480 kg, moteur Yamaha 3 cylindres (~140 ch).' }] }
-                    ])}`;
-                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('albi')));
-            } else if (nomEvent === 'fsbk') {
+                        { titre: en ? 'French Truck Championship' : 'Championnat de France Camions', points: [
+                            { label: en ? 'Technique:' : 'Technique :', texte: en ? '5.3 t minimum, 1000–1200 hp turbodiesel, limited to 160 km/h.' : '5,3 t minimum, turbodiesel 1000–1200 ch, bridé à 160 km/h.' }
+                        ]},
+                        { titre: 'Legends Cars Cup', points: [
+                            { label: en ? 'Technique:' : 'Technique :', texte: en ? '480 kg, Yamaha 3-cylinder engine (~140 hp).' : '480 kg, moteur Yamaha 3 cylindres (~140 ch).' }
+                        ]}
+                    ])}
+                    ${renderTrace('map_circuits/albi.png', "Circuit d'Albi")}
+                `;
+                setPhotosFromPlace('albi');
+            }
+            else if (nomEvent === 'vma') {
                 contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">FSBK - France Superbike</h3>
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Classic Championship (VMA)' : 'Championnat de France Classic (VMA)'}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'Historic racing motorcycles on the 3,030-meter Pau-Arnos circuit.' : 'Machines historiques de vitesse moto sur le circuit de Pau-Arnos (3 030 m).'}
+                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
-                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'August 29 - 30, 2026' : '29 et 30 Août 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
+                        </ul>
                     </div>
                     ${renderPlateaux([
-                        { titre: 'Superbike & Supersport', points: [{ label: 'Concept :', texte: 'Championnat de France vitesse moto et Mondial Side-Car FIM.' }] }
-                    ])}`;
-                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('fsbk')));
-            } else if (nomEvent === 'Tour Auto 2024') {
+                        { titre: 'Classic, Post-Classic & Side-Cars Classic', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Sprint and endurance grids for historic bikes and sidecars.' : 'Manches sprint et endurance pour motos et side-cars classiques.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('vma');
+            }
+            else if (nomEvent === 'promosport') {
                 contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Tour Auto 2024</h3>
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Promosport Cups' : 'Coupes de France Promosport'}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'National motorcycle road racing cups at Pau-Arnos (Promo 1000, 600, Master, Discovery, Sportwin, Cups).' : 'Coupes de France vitesse moto à Pau-Arnos (Promo 1000, 600, Master, Découverte, Sportwin, Cups).'}
+                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
-                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'July 25 - 26, 2026' : '25 et 26 Juillet 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
+                        </ul>
                     </div>
                     ${renderPlateaux([
-                        { titre: 'VHC Compétition & Prototypes', points: [{ label: 'Concept :', texte: 'Épreuves chronométrées sur route et circuit.' }] },
-                        { titre: 'Régularité (VHRS)', points: [{ label: 'Concept :', texte: 'Respect de la moyenne imposée.' }] }
-                    ])}`;
-                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('tour-auto-24')));
-            } else {
+                        { titre: 'Promo 1000, Promo Master & Promo 600', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Fiercely contested sprint races for 1000 cm³ and 600 cm³ motorcycles.' : 'Courses sprint très disputées en 1000 cm³ et 600 cm³.' }] },
+                        { titre: en ? 'Promo Discovery, Sportwin & Brand Cups' : 'Promo Découverte, Sportwin & Coupes de marque', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Entry-level, twin-cylinder, Suzuki 8S, and Kawasaki ZX-4RR grids.' : 'Plateaux d\'accès, bicylindres, Suzuki 8S et Kawasaki ZX-4RR.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('promosport');
+            }
+            else if (nomEvent === 'fsbk') {
                 contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${nomEvent}</h3>
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'FSBK - French Superbike' : 'FSBK - France Superbike'}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'French Superbike Championship with FIM Sidecar World Championship at Pau-Arnos.' : 'Championnat de France Superbike et Mondial Side-Car FIM à Pau-Arnos.'}
+                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
-                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'June 19, 20 & 21, 2026' : '19, 20 et 21 Juin 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM / Moto Club Pau-Arnos</li>
+                        </ul>
                     </div>
-                    <h4 class="text-2xl font-bold text-white mb-4 font-racing">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="handleImgFallback(this)" class="w-full max-w-sm object-contain"></div>`;
+                    ${renderPlateaux([
+                        { titre: 'Superbike & Supersport', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier 1000 cm³ and 600 cm³ national road racing categories.' : 'Catégories reines nationales de vitesse moto en 1000 cm³ et 600 cm³.' }] },
+                        { titre: en ? 'FIM Sidecar World Championship & Support Classes' : 'Mondial Side-Car FIM & Coupes support', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'World championship sidecars, Yamaha Challenge 700, and Moto 4.' : 'Mondial Side-Car FIM, Yamaha Challenge 700 et Moto 4.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('fsbk');
+            }
+            else if (nomEvent === 'trophee_arnos') {
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Pau Arnos Trophy' : 'Trophée Pau Arnos'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'CLNA sprint races, 500 Cup, Side-Cars, and 4-hour endurance at Pau-Arnos.' : 'Manches CLNA, 500 Cup, Side-Cars et endurance 4h à Pau-Arnos.'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 23 - 24, 2026' : '23 et 24 Mai 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Club Moto Pau-Arnos</li>
+                        </ul>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: 'CLNA 600, CLNA 1000 & 500 Cup', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Nouvelle-Aquitaine regional sprint heats.' : 'Manches de vitesse du Championnat de Ligue Nouvelle-Aquitaine.' }] },
+                        { titre: en ? 'Side-Cars & 4-Hour Endurance' : 'Side-Cars & Endurance 4h', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Sidecar sprints and 4-hour team endurance race.' : 'Sprints side-cars et épreuve d\'endurance de 4 heures en équipage.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('trophee_arnos');
+            }
+            else if (nomEvent === 'werc') {
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Week-End Racing Cup (WERC)</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'Promotion Cup 1000/600, Roadster Cup, and Twin Cup at Pau-Arnos.' : 'Promotion Cup 1000/600, Roadster Cup et Twin Cup à Pau-Arnos.'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 2 - 3, 2026' : '2 et 3 Mai 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
+                        </ul>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: 'Promotion Cup 1000 & 600 Dunlop', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Sprint heats combined with a 1-hour endurance race.' : 'Manches sprint associées à une course d\'endurance d\'1 heure.' }] },
+                        { titre: 'Roadster Cup & Twin Cup', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Unfaired roadsters and twin-cylinder grids.' : 'Plateaux dédiés aux roadsters et bicylindres.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('werc');
+            }
+            else if (nomEvent === 'Tour Auto 2024' || nomEvent === 'Tour Auto 2026') {
+                const is24 = nomEvent === 'Tour Auto 2024';
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Tour Auto ${is24 ? '2024' : '2026'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'Historic rally combining road stages and circuit heats (VHC, Prototypes, VHRS).' : 'Rallye historique mêlant route et circuit (VHC, Prototypes, VHRS).'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${is24 ? (en ? 'April 17, 2024' : '17 Avril 2024') : (en ? 'May 8, 2026' : '8 Mai 2026')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Peter Auto</li>
+                        </ul>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: en ? 'VHC Competition & Prototypes' : 'VHC Compétition & Prototypes', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Timed circuit heats for historic competition cars and prototypes.' : 'Manches chronométrées sur circuit pour voitures historiques et prototypes.' }] },
+                        { titre: en ? 'Regularity (VHRS)' : 'Régularité (VHRS)', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Target average speed regularity sessions.' : 'Sessions de régularité à moyenne imposée.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace(is24 ? 'tour-auto-24' : 'tour-auto-26');
+            }
+            else if (nomEvent === 'Coupe de France des Circuits') {
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Circuit Cup' : 'Coupe de France des Circuits'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'GT, Sport Prototypes, Single-Seaters, Twin\'Cup, and HTCC at Pau-Arnos.' : 'GT, Sport Prototypes, Monoplaces, Twin\'Cup et HTCC à Pau-Arnos.'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA / ASAC Basco-Béarnais</li>
+                        </ul>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: 'GT, Protos & Monoplaces', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Sprint heats for Grand Tourisme, sport prototypes, and single-seaters.' : 'Courses sprint pour Grand Tourisme, sport-prototypes et monoplaces.' }] },
+                        { titre: "Twin'Cup & HTCC", points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Close pack racing and historic touring sedans.' : 'Bagarres en peloton Twin\'Cup et berlines historiques HTCC.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('cfc');
+            }
+            else if (nomEvent === 'Caterham & Open Formula' || nomEvent === 'Caterham Cup 2024') {
+                const is24 = nomEvent === 'Caterham Cup 2024';
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${is24 ? 'Caterham Compétition & Legends Cars' : 'Caterham & Open Formula'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${en ? 'One-make Caterham grids (Academy, Roadsport, 340R, 420R) and associated series at Pau-Arnos.' : 'Plateaux monomarques Caterham (Academy, Roadsport, 340R, 420R) et séries associées à Pau-Arnos.'}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${is24 ? '20 - 21 Avril 2024' : '28 - 29 Mars 2026'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
+                        </ul>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: 'Caterham Academy, Roadsport, 340R & 420R', points: [{ label: en ? 'Concept:' : 'Concept :', texte: en ? 'Lightweight two-seaters delivering close slipstreaming duels.' : 'Barquettes légères offrant des duels très serrés à l\'aspiration.' }] }
+                    ])}
+                    ${renderTrace('map_circuits/Pau-Arnos.png', 'Pau-Arnos')}
+                `;
+                setPhotosFromPlace('caterham');
+            }
+            else if (nomEvent === 'Pau GP 2023' || nomEvent === 'Pau GP Classic 2023') {
+                const isClassic = nomEvent.includes('Classic');
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${isClassic ? 'Pau Classic Grand Prix' : '80e Grand Prix de Pau'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${isClassic
+                            ? (en ? 'Historic racing across separate grids on the 2,760-meter Pau street circuit.' : 'Courses historiques par plateaux distincts sur le circuit urbain de Pau (2 760 m).')
+                            : (en ? 'Modern street circuit racing on the 2,760-meter Pau city layout (TCR Europe, F4, Caterham, Funyo, Twin\'Cup).' : 'Épreuves modernes sur le tracé urbain de Pau (TCR Europe, F4, Caterham, Funyo, Twin\'Cup).')}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${isClassic ? '19 - 21 Mai 2023' : '12 - 14 Mai 2023'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Pau (Centre-ville) ${btnCarte('Circuit de Pau-Ville')}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> 2 760 mètres / 15 virages</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> ASAC Basco-Béarnais</li>
+                        </ul>
+                    </div>
+                    ${renderTrace('map_circuits/Pau-ville.jpg', 'Circuit de Pau-Ville')}
+                `;
+                setPhotosFromPlace(isClassic ? 'pau-classic' : 'pau-gp');
+            }
+            else if (nomEvent === "Rallye d'Orthez 2023" || nomEvent === 'Rallye du Barétous 2023') {
+                const isOrthez = nomEvent.includes('Orthez');
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${isOrthez ? "Rallye d'Orthez-Béarn" : 'Rallye du Barétous'}</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
+                        ${isOrthez
+                            ? (en ? 'French Cross-Country Rally Championship round around Orthez (T1A, T2, T3/T4).' : 'Manche du Championnat de France des Rallyes Tout-Terrain autour d\'Orthez (T1A, T2, T3/T4).')
+                            : (en ? 'Cross-country rally stages in the Barétous valley (T1A, T2, T3/T4).' : 'Spéciales tout-terrain dans la vallée du Barétous (T1A, T2, T3/T4).')}
+                    </p>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
+                        <ul class="list-none text-zinc-400 text-sm space-y-2">
+                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${isOrthez ? '4 - 6 Août 2023' : '16 - 18 Juin 2023'}</li>
+                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> ${isOrthez ? `Orthez ${btnCarte('Orthez, France')}` : `Lanne-en-Barétous, Aramits ${btnCarte('Lanne-en-Baretous')}`}</li>
+                        </ul>
+                    </div>
+                `;
+                setPhotosFromPlace(isOrthez ? 'orthez' : 'baretous');
+            }
+            else {
+                contentDesc.innerHTML = `<div class="text-center py-16"><h4 class="text-3xl md:text-5xl font-bold text-red-500 mb-4 font-racing tracking-wider uppercase">${nomEvent}</h4><p class="text-zinc-400 font-bold uppercase">${en ? 'Details coming soon' : 'Fiche en cours'}</p></div>`;
                 contentPhoto.innerHTML = prepGallery;
             }
 
-            alertBox.classList.add('show'); alertOverlay.classList.remove('hidden');
-            alertBox.scrollTop = 0; contentDesc.scrollTop = 0; contentPhoto.scrollTop = 0;
+            alertBox.classList.add('show');
+            alertOverlay.classList.remove('hidden');
+            alertBox.scrollTop = 0;
+            contentDesc.scrollTop = 0;
+            contentPhoto.scrollTop = 0;
             lockBackgroundScroll();
             setTimeout(() => alertOverlay.classList.remove('opacity-0'), 10);
         }
