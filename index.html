@@ -229,7 +229,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center animate-on-scroll">
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal" onerror="this.closest('.aspect-[3/4]').style.display='none';" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -496,40 +496,34 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/10">
                 <div class="md:col-span-5 space-y-4">
                     <a href="index.html" class="inline-flex items-center gap-4 group">
-                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo Antoine Lasfargues" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo" class="h-12 w-auto object-contain">
                         <div>
                             <span class="block font-racing text-3xl font-bold tracking-wider text-white leading-none">ANTOINE LASFARGUES</span>
                             <span class="block text-xs uppercase tracking-[0.25em] text-red-500 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
                         </div>
                     </a>
-                    <p class="text-zinc-400 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">
-                        Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.
-                    </p>
+                    <p class="text-zinc-400 text-sm leading-relaxed max-w-sm" data-i18n="footer_desc">Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.</p>
                 </div>
                 <div class="md:col-span-3 space-y-3">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_nav">Navigation</h3>
                     <ul class="space-y-2 text-sm text-zinc-400">
-                        <li><a href="index.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_home">Accueil</a></li>
-                        <li><a href="about.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_about">À propos</a></li>
-                        <li><a href="gallery.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_gallery">Galerie</a></li>
-                        <li><a href="contact.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_contact">Contact</a></li>
+                        <li><a href="index.html" class="hover:text-red-500 uppercase" data-i18n="nav_home">Accueil</a></li>
+                        <li><a href="about.html" class="hover:text-red-500 uppercase" data-i18n="nav_about">À propos</a></li>
+                        <li><a href="gallery.html" class="hover:text-red-500 uppercase" data-i18n="nav_gallery">Galerie</a></li>
+                        <li><a href="contact.html" class="hover:text-red-500 uppercase" data-i18n="nav_contact">Contact</a></li>
                     </ul>
                 </div>
                 <div class="md:col-span-4 space-y-4">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_follow">Réseaux & Contact</h3>
                     <div class="flex flex-wrap gap-3">
-                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="footer-social-btn">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        </a>
-                        <a href="contact.html" aria-label="Contact" class="footer-social-btn">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        </a>
+                        <a href="https://www.linkedin.com/in/antoine-lasfargues-517810389/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">in</a>
+                        <a href="contact.html" class="footer-social-btn">✉</a>
                     </div>
                 </div>
             </div>
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 uppercase tracking-widest">
                 <p data-i18n="footer_copy">© 2026 Antoine Lasfargues — Tous droits réservés</p>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">Haut de page ↑</button>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 font-semibold" data-i18n="footer_top">Haut de page ↑</button>
             </div>
         </div>
     </footer>
@@ -573,7 +567,13 @@
             const selected = shuffleArray(homeMedia).slice(0, 6);
             container.innerHTML = selected.map(item => `
                 <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                    <img src="${item.src}" alt="${item.alt}" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                    <img
+                        src="${encodeURI(item.src)}"
+                        alt="${item.alt}"
+                        loading="lazy"
+                        onerror="this.closest('.media-container').remove();"
+                        class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    >
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
                 </div>
             `).join('');
@@ -736,9 +736,12 @@
         let galerieActuelle = [], indexMediaActuel = 0;
         function ouvrirMedia(element) {
             const grille = element.closest('#home-gallery-grid') || element.closest('.grid');
-            const mediaNodes = grille.querySelectorAll('.media-element');
-            galerieActuelle = Array.from(mediaNodes).map(node => ({ type: 'img', src: node.getAttribute('src') || node.src }));
-            const srcClique = element.querySelector('.media-element').getAttribute('src');
+            if (!grille) return;
+            const mediaNodes = Array.from(grille.querySelectorAll('.media-element')).filter(img => img.complete && img.naturalWidth > 0);
+            if (!mediaNodes.length) return;
+            galerieActuelle = mediaNodes.map(node => ({ type: 'img', src: node.getAttribute('src') || node.src }));
+            const imgClique = element.querySelector('.media-element');
+            const srcClique = imgClique ? (imgClique.getAttribute('src') || imgClique.src) : '';
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
             document.getElementById('lightbox-img').src = galerieActuelle[indexMediaActuel].src;
             document.getElementById('lightbox-img').classList.remove('hidden');
@@ -767,7 +770,7 @@
         function renderPhotoCards(items) {
             return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${items.map(it => `
                 <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                    <img src="${it.src}" alt="${it.alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
+                    <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="this.closest('.media-container').remove();" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
                 </div>
             `).join('')}</div>`;
@@ -835,7 +838,7 @@
                         <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
                     </div>
                     <h4 class="text-2xl font-bold text-white mb-4 font-racing">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" class="w-full max-w-sm object-contain"></div>`;
+                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="this.closest('.mb-6').remove();" class="w-full max-w-sm object-contain"></div>`;
                 contentPhoto.innerHTML = prepGallery;
             }
 
