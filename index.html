@@ -99,10 +99,7 @@
         .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -2px; left: 0; background-color: var(--racing-red); transition: width 0.3s; }
         .nav-link:hover::after, .nav-link.active::after { width: 100%; }
 
-        .media-container img, .media-container video {
-            backface-visibility: hidden;
-            transform: translateZ(0);
-        }
+        .media-container img { backface-visibility: hidden; transform: translateZ(0); }
 
         .site-footer {
             background-color: #070709;
@@ -110,18 +107,11 @@
             position: relative;
             z-index: 10;
         }
-
         .site-footer-accent-line {
             height: 1px;
             width: 100%;
             background: linear-gradient(90deg, transparent 0%, rgba(230, 0, 0, 0.85) 50%, transparent 100%);
         }
-
-        .site-footer .font-racing {
-            font-family: 'Teko', sans-serif;
-            text-transform: uppercase;
-        }
-
         .footer-social-btn {
             width: 2.75rem;
             height: 2.75rem;
@@ -134,7 +124,6 @@
             justify-content: center;
             transition: all 0.25s ease;
         }
-
         .footer-social-btn:hover {
             background-color: #e60000;
             border-color: #e60000;
@@ -145,7 +134,7 @@
 </head>
 <body class="bg-site-motorsport antialiased">
 
-    <!-- MENU DE NAVIGATION + BOUTON LANGUE -->
+    <!-- NAVIGATION + LANGUE -->
     <nav class="fixed top-0 w-full z-50 pointer-events-none">
         <div class="max-w-7xl mx-auto w-full flex justify-end items-center gap-2 sm:gap-3 p-4 md:p-6 md:px-8">
             <div class="flex gap-3 sm:gap-4 md:gap-8 pointer-events-auto bg-[#09090b]/75 p-3 md:p-4 rounded-lg backdrop-blur-md border border-white/10 shadow-xl">
@@ -170,19 +159,14 @@
         <button onclick="event.stopPropagation(); naviguerImage(-1)" class="absolute left-1 md:left-8 text-white hover:text-red-600 transition-colors focus:outline-none z-[160] p-2 md:p-4 group">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-16 md:w-16 drop-shadow-2xl group-hover:-translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" /></svg>
         </button>
-
         <img id="lightbox-img" src="" alt="Plein écran" class="hidden max-h-[90vh] max-w-[95vw] md:max-w-[85vw] object-contain shadow-[0_0_50px_rgba(0,0,0,0.85)] border border-white/10 rounded-lg transition-opacity duration-300">
-        <video id="lightbox-video" class="hidden max-h-[90vh] max-w-[95vw] md:max-w-[85vw] object-contain shadow-[0_0_50px_rgba(0,0,0,0.85)] border border-white/10 rounded-lg" controls autoplay playsinline loop></video>
-
         <button onclick="event.stopPropagation(); naviguerImage(1)" class="absolute right-1 md:right-8 text-white hover:text-red-600 transition-colors focus:outline-none z-[160] p-2 md:p-4 group">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-16 md:w-16 drop-shadow-2xl group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" /></svg>
         </button>
     </div>
 
-    <!-- OVERLAY POUR POP-UP MODALE -->
+    <!-- OVERLAY + MODALE -->
     <div id="alert-overlay" onwheel="event.preventDefault()" ontouchmove="event.preventDefault()" class="fixed inset-0 bg-[#09090b]/85 z-[90] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm overscroll-contain" onclick="fermerAlert()"></div>
-
-    <!-- POP-UP MODALE -->
     <div id="alert-box" class="custom-alert max-h-[90vh]">
         <div id="modal-tabs" class="flex border-b border-white/10 mb-4 md:mb-6 gap-4 md:gap-6 font-racing text-xl md:text-2xl tracking-wide">
             <button id="btn-tab-desc" class="pb-2 text-red-500 border-b-2 border-red-500 hover:text-white transition-colors focus:outline-none" onclick="changerOnglet('desc')" data-i18n="tab_specs">FICHE TECHNIQUE</button>
@@ -197,7 +181,7 @@
         </div>
     </div>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#09090b]">
         <div id="hero-slider" class="absolute inset-0 z-0">
             <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header 1.jpg');"></div>
@@ -205,7 +189,6 @@
             <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header 3.jpg');"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
-
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
             <h1 class="font-racing font-bold leading-[0.85] tracking-wide mb-8 text-white drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)] transform -skew-x-12 max-w-full">
                 <span class="block text-[clamp(4.2rem,15vw,15rem)]">ANTOINE</span>
@@ -215,7 +198,6 @@
                 Commissaire de piste international FFSA & FFM
             </p>
         </div>
-
         <a href="#gallery-preview" class="absolute bottom-8 md:bottom-12 z-20 text-white hover:text-red-500 transition-colors animate-bounce p-4">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-12 md:w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7" />
@@ -223,30 +205,27 @@
         </a>
     </header>
 
-    <!-- SECTION APERÇU GALERIE (COLONNES ALÉATOIRES) -->
+    <!-- APERÇU GALERIE -->
     <section id="gallery-preview" class="pt-24 pb-16 px-4 sm:px-8 max-w-5xl mx-auto relative z-10 border-b border-white/10 overflow-hidden">
         <div class="mb-12 relative flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="relative pt-10">
                 <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">GALLERY</div>
                 <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="gallery_title">Action <span class="text-zinc-500">en piste</span></h2>
             </div>
-
             <a href="gallery.html" class="btn-racing bg-red-600 text-white font-bold py-2 md:py-3 px-6 md:px-8 shadow-[0_0_15px_rgba(230,0,0,0.4)] inline-block mb-2 self-start md:self-auto">
                 <span class="btn-racing-text tracking-widest text-base md:text-lg font-racing" data-i18n="btn_view_gallery">VOIR TOUTE LA GALERIE</span>
             </a>
         </div>
-
         <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 md:gap-6 w-full mx-auto" id="home-gallery-grid"></div>
     </section>
 
-    <!-- SECTION TEASER "À PROPOS" -->
+    <!-- TEASER À PROPOS -->
     <section id="about-teaser" class="py-20 px-4 sm:px-8 relative z-10 section-band-alt overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="mb-12 relative pt-10">
                 <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap" data-i18n="bg_official">OFFICIEL</div>
                 <h2 class="text-4xl md:text-5xl font-bold border-l-4 border-red-600 pl-4 md:pl-6 uppercase tracking-wider relative z-10 text-white font-racing" data-i18n-html="about_title">À propos <span class="text-zinc-500">d'Antoine</span></h2>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center animate-on-scroll">
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
@@ -254,7 +233,6 @@
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
-
                 <div class="md:col-span-7 space-y-6 text-zinc-300 font-light leading-relaxed">
                     <p class="text-base md:text-lg" data-i18n-html="teaser_p1">
                         Tombé dans la marmite du sport automobile dès l'âge de 4 ans au Grand Prix de Pau, ma passion n'a cessé de grandir. De simple spectateur, je suis passé de l'autre côté de la barrière pour devenir <strong class="text-white">Commissaire de Piste</strong>.
@@ -275,7 +253,7 @@
         </div>
     </section>
 
-    <!-- SECTION EXPÉRIENCE (PALMARÈS) -->
+    <!-- PALMARÈS -->
     <section id="experience" class="py-16 px-4 sm:px-8 max-w-5xl mx-auto min-h-screen relative z-10 overflow-hidden">
         <div class="mb-20 relative pt-12">
             <div class="text-[3rem] sm:text-[6rem] md:text-[8rem] font-bold text-white opacity-[0.03] absolute top-0 left-0 -z-10 tracking-tighter select-none leading-none whitespace-nowrap">TRACK RECORD</div>
@@ -290,7 +268,6 @@
                     <div class="h-px bg-white/10 flex-grow"></div>
                 </div>
                 <div class="space-y-6 md:space-y-8 pl-2 sm:pl-8 border-l border-white/10">
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('albi')">
                         <div class="absolute w-3 h-3 bg-red-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 shadow-[0_0_10px_rgba(230,0,0,1)]"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -304,7 +281,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('vma')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -318,7 +294,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('promosport')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -332,7 +307,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('fsbk')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -346,7 +320,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('trophee_arnos')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -360,7 +333,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Tour Auto 2026')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -374,7 +346,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('werc')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -388,7 +359,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Coupe de France des Circuits')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -403,7 +373,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Caterham & Open Formula')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -417,7 +386,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
 
@@ -489,61 +457,43 @@
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Rallye d\'Orthez 2023')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_orthez">4 - 6 août</p>
-                                <h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Rallye d'Orthez-Béarn</h4>
-                            </div>
+                            <div><p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_orthez">4 - 6 août</p><h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Rallye d'Orthez-Béarn</h4></div>
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Rallye du Barétous 2023')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_baretous">16 - 18 juin</p>
-                                <h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Rallye du Barétous</h4>
-                            </div>
+                            <div><p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_baretous">16 - 18 juin</p><h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Rallye du Barétous</h4></div>
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Pau GP Classic 2023')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_classic">19 - 21 Mai</p>
-                                <h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Pau Classic Grand Prix</h4>
-                            </div>
+                            <div><p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_classic">19 - 21 Mai</p><h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Pau Classic Grand Prix</h4></div>
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Pau GP 2023')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_gp">12 - 14 Mai</p>
-                                <h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Pau Grand Prix</h4>
-                            </div>
+                            <div><p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_pau_gp">12 - 14 Mai</p><h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors">Pau Grand Prix</h4></div>
                         </div>
                     </div>
                     <div class="relative meeting-card animate-on-scroll p-5 sm:p-8 cursor-pointer group" onclick="ouvrirMeeting('Coupe de France des Circuits')">
                         <div class="absolute w-3 h-3 bg-zinc-600 -left-[23px] sm:-left-[35px] top-1/2 -translate-y-1/2 transform rotate-45 group-hover:bg-red-600 transition-colors"></div>
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                                <p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cfc23">15 - 16 avril</p>
-                                <h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors" data-i18n="title_cfc">Coupe de France des Circuits</h4>
-                            </div>
+                            <div><p class="text-red-500 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-1 md:mb-2" data-i18n="date_cfc23">15 - 16 avril</p><h4 class="text-2xl md:text-3xl font-bold text-white mb-2 font-racing tracking-wide group-hover:text-zinc-300 transition-colors" data-i18n="title_cfc">Coupe de France des Circuits</h4></div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- FOOTER (STYLE RACING ÉPURÉ) -->
+    <!-- FOOTER -->
     <footer class="site-footer">
         <div class="site-footer-accent-line"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-16">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/10">
-
-                <!-- IDENTITÉ -->
                 <div class="md:col-span-5 space-y-4">
                     <a href="index.html" class="inline-flex items-center gap-4 group">
                         <img src="logo_onglet/logo_onglet_dark.png" alt="Logo Antoine Lasfargues" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
@@ -556,8 +506,6 @@
                         Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.
                     </p>
                 </div>
-
-                <!-- NAVIGATION -->
                 <div class="md:col-span-3 space-y-3">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_nav">Navigation</h3>
                     <ul class="space-y-2 text-sm text-zinc-400">
@@ -567,8 +515,6 @@
                         <li><a href="contact.html" class="hover:text-red-500 transition-colors uppercase tracking-wider font-medium" data-i18n="nav_contact">Contact</a></li>
                     </ul>
                 </div>
-
-                <!-- RÉSEAUX & CONTACT -->
                 <div class="md:col-span-4 space-y-4">
                     <h3 class="font-racing text-2xl font-bold tracking-widest text-white uppercase" data-i18n="footer_follow">Réseaux & Contact</h3>
                     <div class="flex flex-wrap gap-3">
@@ -581,30 +527,34 @@
                     </div>
                 </div>
             </div>
-
-            <!-- BAS DE FOOTER -->
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 uppercase tracking-widest">
                 <p data-i18n="footer_copy">© 2026 Antoine Lasfargues — Tous droits réservés</p>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">
-                    Haut de page ↑
-                </button>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-2 font-semibold" data-i18n="footer_top">Haut de page ↑</button>
             </div>
         </div>
     </footer>
 
     <script>
+        // Catalogue centralisé (sans vidéos ; 4ans.jpg exclu ici et réservé à about.html)
         const mediaCatalog = [
-            { type: 'video', src: 'photos-albi/albi4.mp4', poster: 'photos-albi/albi1.jpg', alt: 'Albi 4' },
-            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Action piste' },
-            { type: 'img', src: 'photos-albi/albi1.jpg', alt: 'Albi 1' },
-            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau' },
-            { type: 'img', src: 'photos-albi/albi2.jpg', alt: 'Albi 2' },
-            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire' },
-            { type: 'img', src: 'photos-albi/albi3.jpg', alt: 'Albi 3' },
-            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Safety Car' },
-            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK' },
-            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 1' },
-            { type: 'video', src: 'photos_arnos1/arnos16.mp4', poster: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 16' }
+            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 1', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Arnos 14', places: ['home', 'gallery'] },
+            ...['nogaro1.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
+                type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
+            })),
+            { type: 'img', src: 'photos_pau/pau1.jpg', alt: 'Pau 1', places: ['home', 'gallery'] },
+            ...['stemilion1.jpg', 'stemilion2.jpg'].map((f, i) => ({
+                type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
+            })),
+            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Tour Auto 1', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2', places: ['home', 'gallery', 'tour-auto-24'] },
+            ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
+                type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
+            })),
+            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Action piste', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Safety Car', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire', places: ['home', 'gallery'] }
         ];
 
         function shuffleArray(arr) {
@@ -616,39 +566,17 @@
             return copy;
         }
 
-        function forcePlayVideos(root) {
-            (root || document).querySelectorAll('video').forEach(v => {
-                v.muted = true;
-                v.playsInline = true;
-                v.load();
-                const p = v.play();
-                if (p !== undefined) p.catch(() => {});
-            });
-        }
-
         function renderHomeGalleryPreview() {
             const container = document.getElementById('home-gallery-grid');
             if (!container) return;
-            const selected = shuffleArray(mediaCatalog).slice(0, 6);
-            container.innerHTML = selected.map(item => {
-                if (item.type === 'video') {
-                    return `
-                        <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                            <video preload="auto" poster="${item.poster}" data-video-src="${item.src}" autoplay loop muted playsinline class="w-full h-auto object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                                <source src="${item.src}" type="video/mp4">
-                            </video>
-                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                        <img src="${item.src}" alt="${item.alt}" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                        <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                    </div>
-                `;
-            }).join('');
-            forcePlayVideos(container);
+            const homeMedia = mediaCatalog.filter(m => m.places.includes('home'));
+            const selected = shuffleArray(homeMedia).slice(0, 6);
+            container.innerHTML = selected.map(item => `
+                <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
+                    <img src="${item.src}" alt="${item.alt}" class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out">
+                    <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                </div>
+            `).join('');
         }
 
         let currentLang = localStorage.getItem('site_lang') || 'fr';
@@ -684,10 +612,8 @@
                 date_orthez: "4 - 6 août", date_baretous: "16 - 18 juin", date_pau_classic: "19 - 21 Mai", date_pau_gp: "12 - 14 Mai", date_cfc23: "15 - 16 avril",
                 footer_role: "Commissaire de piste FFSA & FFM",
                 footer_desc: "Engagement, sécurité et passion au cœur des circuits automobiles et motocyclistes en France et à l'international.",
-                footer_nav: "Navigation",
-                footer_follow: "Réseaux & Contact",
-                footer_copy: "© 2026 Antoine Lasfargues — Tous droits réservés",
-                footer_top: "Haut de page ↑"
+                footer_nav: "Navigation", footer_follow: "Réseaux & Contact",
+                footer_copy: "© 2026 Antoine Lasfargues — Tous droits réservés", footer_top: "Haut de page ↑"
             },
             en: {
                 page_title: "Home | Antoine LASFARGUES Marshal",
@@ -718,10 +644,8 @@
                 date_orthez: "August 4 - 6", date_baretous: "June 16 - 18", date_pau_classic: "May 19 - 21", date_pau_gp: "May 12 - 14", date_cfc23: "April 15 - 16",
                 footer_role: "FFSA & FFM Track Marshal",
                 footer_desc: "Commitment, safety, and passion at the heart of car and motorcycle racing circuits across France and internationally.",
-                footer_nav: "Navigation",
-                footer_follow: "Social & Contact",
-                footer_copy: "© 2026 Antoine Lasfargues — All rights reserved",
-                footer_top: "Back to top ↑"
+                footer_nav: "Navigation", footer_follow: "Social & Contact",
+                footer_copy: "© 2026 Antoine Lasfargues — All rights reserved", footer_top: "Back to top ↑"
             }
         };
 
@@ -730,10 +654,8 @@
             localStorage.setItem('site_lang', lang);
             document.documentElement.lang = lang;
             document.title = translations[lang].page_title;
-
             document.getElementById('lang-fr').className = lang === 'fr' ? 'text-red-500' : 'text-gray-400';
             document.getElementById('lang-en').className = lang === 'en' ? 'text-red-500' : 'text-gray-400';
-
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[lang][key]) el.textContent = translations[lang][key];
@@ -742,20 +664,14 @@
                 const key = el.getAttribute('data-i18n-html');
                 if (translations[lang][key]) el.innerHTML = translations[lang][key];
             });
-
-            if (currentMeetingOpen && document.getElementById('alert-box').classList.contains('show')) {
-                ouvrirMeeting(currentMeetingOpen);
-            }
+            if (currentMeetingOpen && document.getElementById('alert-box').classList.contains('show')) ouvrirMeeting(currentMeetingOpen);
         }
 
-        function toggleLanguage() {
-            applyLanguage(currentLang === 'fr' ? 'en' : 'fr');
-        }
+        function toggleLanguage() { applyLanguage(currentLang === 'fr' ? 'en' : 'fr'); }
 
         document.addEventListener('DOMContentLoaded', () => {
             renderHomeGalleryPreview();
             applyLanguage(currentLang);
-
             const slides = document.querySelectorAll('.hero-slide');
             let currentSlide = 0;
             if (slides.length > 1) {
@@ -767,22 +683,17 @@
                     slides[currentSlide].classList.add('opacity-100');
                 }, 5000);
             }
-
             const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
             elementsToAnimate.forEach(el => el.classList.add('reveal-left'));
-
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('reveal-visible');
                         obs.unobserve(entry.target);
-                        setTimeout(() => {
-                            entry.target.classList.remove('reveal-left', 'reveal-visible');
-                        }, 800);
+                        setTimeout(() => entry.target.classList.remove('reveal-left', 'reveal-visible'), 800);
                     }
                 });
             }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
             elementsToAnimate.forEach(el => observer.observe(el));
         });
 
@@ -793,25 +704,17 @@
             }
         });
 
-        function lockBackgroundScroll() {
-            document.documentElement.style.overflow = 'hidden';
-            document.body.style.overflow = 'hidden';
-        }
-
+        function lockBackgroundScroll() { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; }
         function unlockBackgroundScroll() {
-            const modalOpen = document.getElementById('alert-box').classList.contains('show');
-            const lightboxOpen = !document.getElementById('lightbox').classList.contains('hidden');
-            if (!modalOpen && !lightboxOpen) {
-                document.documentElement.style.overflow = '';
-                document.body.style.overflow = '';
+            if (!document.getElementById('alert-box').classList.contains('show') && document.getElementById('lightbox').classList.contains('hidden')) {
+                document.documentElement.style.overflow = ''; document.body.style.overflow = '';
             }
         }
 
         function ouvrirCarte(lieu) {
             const query = encodeURIComponent(lieu);
             const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            if (isIOS) window.open(`maps://?q=${query}`, '_blank');
-            else window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+            window.open(isIOS ? `maps://?q=${query}` : `https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
         }
 
         function changerOnglet(onglet) {
@@ -819,115 +722,55 @@
             const btnPhoto = document.getElementById('btn-tab-photo');
             const contentDesc = document.getElementById('content-desc');
             const contentPhoto = document.getElementById('content-photo');
-
             if (onglet === 'desc') {
                 btnDesc.className = "pb-2 text-red-500 border-b-2 border-red-500 hover:text-white transition-colors focus:outline-none";
                 btnPhoto.className = "pb-2 text-zinc-500 border-b-2 border-transparent hover:text-white transition-colors focus:outline-none";
-                contentDesc.classList.add('active');
-                contentPhoto.classList.remove('active');
-                contentDesc.scrollTop = 0;
+                contentDesc.classList.add('active'); contentPhoto.classList.remove('active'); contentDesc.scrollTop = 0;
             } else {
                 btnPhoto.className = "pb-2 text-red-500 border-b-2 border-red-500 hover:text-white transition-colors focus:outline-none";
                 btnDesc.className = "pb-2 text-zinc-500 border-b-2 border-transparent hover:text-white transition-colors focus:outline-none";
-                contentPhoto.classList.add('active');
-                contentDesc.classList.remove('active');
-                contentPhoto.scrollTop = 0;
-                forcePlayVideos(contentPhoto);
+                contentPhoto.classList.add('active'); contentDesc.classList.remove('active'); contentPhoto.scrollTop = 0;
             }
         }
 
-        let galerieActuelle = [];
-        let indexMediaActuel = 0;
-
+        let galerieActuelle = [], indexMediaActuel = 0;
         function ouvrirMedia(element) {
-            const grille = element.closest('#home-gallery-grid') || element.closest('.grid') || element.closest('.columns-1');
+            const grille = element.closest('#home-gallery-grid') || element.closest('.grid');
             const mediaNodes = grille.querySelectorAll('.media-element');
-
-            galerieActuelle = Array.from(mediaNodes).map(node => {
-                if (node.tagName.toLowerCase() === 'video') {
-                    const srcVal = node.getAttribute('data-video-src') || (node.querySelector('source') ? node.querySelector('source').getAttribute('src') : node.currentSrc);
-                    return { type: 'video', src: srcVal };
-                }
-                return { type: 'img', src: node.getAttribute('src') || node.src };
-            });
-
-            const elementClique = element.querySelector('.media-element');
-            const srcClique = elementClique.tagName.toLowerCase() === 'video'
-                ? (elementClique.getAttribute('data-video-src') || (elementClique.querySelector('source') ? elementClique.querySelector('source').getAttribute('src') : elementClique.currentSrc))
-                : (elementClique.getAttribute('src') || elementClique.src);
+            galerieActuelle = Array.from(mediaNodes).map(node => ({ type: 'img', src: node.getAttribute('src') || node.src }));
+            const srcClique = element.querySelector('.media-element').getAttribute('src');
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
-
-            afficherDansLightbox();
-
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('hidden');
-            lightbox.classList.add('flex');
+            document.getElementById('lightbox-img').src = galerieActuelle[indexMediaActuel].src;
+            document.getElementById('lightbox-img').classList.remove('hidden');
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden'); lb.classList.add('flex');
             lockBackgroundScroll();
-            setTimeout(() => { lightbox.classList.remove('opacity-0'); }, 10);
-
-            lightbox.onclick = function(e) { if (e.target.id === 'lightbox') fermerImage(); };
+            setTimeout(() => lb.classList.remove('opacity-0'), 10);
+            lb.onclick = (e) => { if (e.target.id === 'lightbox') fermerImage(); };
             document.addEventListener('keydown', gestionClavierLightbox);
         }
-
-        function afficherDansLightbox() {
-            const media = galerieActuelle[indexMediaActuel];
-            if (!media) return;
-            const imgEl = document.getElementById('lightbox-img');
-            const vidEl = document.getElementById('lightbox-video');
-
-            if (media.type === 'video') {
-                imgEl.classList.add('hidden');
-                imgEl.src = '';
-                vidEl.classList.remove('hidden');
-                vidEl.pause();
-                vidEl.removeAttribute('src');
-                vidEl.innerHTML = `<source src="${media.src}" type="video/mp4">`;
-                vidEl.muted = true;
-                vidEl.playsInline = true;
-                vidEl.load();
-                const startPlay = () => {
-                    const p = vidEl.play();
-                    if (p !== undefined) {
-                        p.then(() => { vidEl.muted = false; }).catch(() => { vidEl.muted = true; vidEl.play().catch(() => {}); });
-                    }
-                };
-                vidEl.addEventListener('canplay', startPlay, { once: true });
-                startPlay();
-            } else {
-                vidEl.classList.add('hidden');
-                vidEl.pause();
-                vidEl.removeAttribute('src');
-                vidEl.innerHTML = '';
-                imgEl.classList.remove('hidden');
-                imgEl.src = media.src;
-            }
+        function naviguerImage(dir) {
+            indexMediaActuel = (indexMediaActuel + dir + galerieActuelle.length) % galerieActuelle.length;
+            document.getElementById('lightbox-img').src = galerieActuelle[indexMediaActuel].src;
         }
-
-        function naviguerImage(direction) {
-            indexMediaActuel += direction;
-            if (indexMediaActuel < 0) indexMediaActuel = galerieActuelle.length - 1;
-            else if (indexMediaActuel >= galerieActuelle.length) indexMediaActuel = 0;
-            afficherDansLightbox();
-        }
-
         function fermerImage() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.add('opacity-0');
-            setTimeout(() => {
-                lightbox.classList.add('hidden'); lightbox.classList.remove('flex');
-                document.getElementById('lightbox-img').src = '';
-                const vidEl = document.getElementById('lightbox-video');
-                vidEl.pause();
-                vidEl.removeAttribute('src');
-                vidEl.innerHTML = '';
-                unlockBackgroundScroll();
-            }, 300);
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('opacity-0');
+            setTimeout(() => { lb.classList.add('hidden'); lb.classList.remove('flex'); unlockBackgroundScroll(); }, 300);
             document.removeEventListener('keydown', gestionClavierLightbox);
         }
-
         function gestionClavierLightbox(e) {
             if (e.key === 'ArrowRight') naviguerImage(1);
             else if (e.key === 'ArrowLeft') naviguerImage(-1);
+        }
+
+        function renderPhotoCards(items) {
+            return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${items.map(it => `
+                <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
+                    <img src="${it.src}" alt="${it.alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
+                    <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                </div>
+            `).join('')}</div>`;
         }
 
         function ouvrirMeeting(nomEvent) {
@@ -936,831 +779,68 @@
             const alertOverlay = document.getElementById('alert-overlay');
             const contentDesc = document.getElementById('content-desc');
             const contentPhoto = document.getElementById('content-photo');
-            const btnPhoto = document.getElementById('btn-tab-photo');
             const en = currentLang === 'en';
-
-            btnPhoto.classList.remove('hidden');
             changerOnglet('desc');
 
             const mapLabel = en ? 'Map' : 'Plan';
-            const btnCarte = (lieu) => `<button onclick="ouvrirCarte('${lieu}')" class="ml-2 bg-[#18181d] hover:bg-red-600 text-white text-xs py-1 px-2.5 rounded border border-white/10 transition-colors inline-flex items-center gap-1 mt-1 md:mt-0 align-middle"><svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg> ${mapLabel}</button>`;
+            const btnCarte = (lieu) => `<button onclick="ouvrirCarte('${lieu}')" class="ml-2 bg-[#18181d] hover:bg-red-600 text-white text-xs py-1 px-2.5 rounded border border-white/10 transition-colors inline-flex items-center gap-1 mt-1 md:mt-0 align-middle">${mapLabel}</button>`;
             const prepGallery = `<div class="text-center py-20 bg-[#151519] border border-white/10 rounded-xl"><span class="text-5xl mb-4 block">📸</span><p class="text-zinc-400 font-bold uppercase">${en ? 'Gallery coming soon' : 'Galerie en préparation'}</p></div>`;
-
             const lblSpecs = en ? 'TECHNICAL SHEET' : 'FICHE TECHNIQUE';
-            const lblDates = en ? 'Dates:' : 'Dates :';
-            const lblLoc = en ? 'Location:' : 'Lieu :';
-            const lblTrack = en ? 'Track:' : 'Tracé :';
-            const lblOrg = en ? 'Organizer:' : 'Organisateur :';
             const lblGrids = en ? 'Categories on track' : 'Les Plateaux en piste';
             const lblLayout = en ? 'Track layout' : 'Caractéristiques du tracé';
 
             const renderPlateaux = (plateaux) => `
                 <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblGrids}</h4>
-                <div class="space-y-6 mb-8">
-                    ${plateaux.map(p => `
-                        <div>
-                            <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${p.titre}</h5>
-                            <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
-                                ${p.points.map(pt => `<li><strong class="text-zinc-200">${pt.label}</strong> ${pt.texte}</li>`).join('')}
-                            </ul>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
+                <div class="space-y-6 mb-8">${plateaux.map(p => `
+                    <div>
+                        <h5 class="font-bold text-red-500 mb-2 text-base md:text-lg uppercase tracking-wider">${p.titre}</h5>
+                        <ul class="list-disc list-inside text-zinc-400 text-sm space-y-2">
+                            ${p.points.map(pt => `<li><strong class="text-zinc-200">${pt.label}</strong> ${pt.texte}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('')}</div>`;
 
-            if (nomEvent === 'vma') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Classic Championship (VMA)' : 'Championnat de France Classic (VMA)'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Vitesse Moto Ancienne (VMA) is the unmissable gathering for historic racing motorcycles on the 3,030-meter Pau-Arnos circuit, celebrating retro spirit and pure mechanics.' : 'Le Vitesse Moto Ancienne (VMA) est le rendez-vous incontournable des machines historiques de compétition sur le circuit de Pau-Arnos (3 030 mètres), où l\'esprit rétro et la mécanique pure sont à l\'honneur.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'August 29 - 30, 2026' : '29 et 30 Août 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: en ? 'Classic & Post-Classic' : 'Classic & Post-Classic',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic racing motorcycles from past decades competing in dedicated sprint sessions.' : 'Motos historiques des années 1970 à 1980 réunies en piste pour faire revivre l\'esprit des anciennes courses de vitesse.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Air or liquid-cooled engines according to period classes, tubular frames, and strict historical compliance.' : 'Moteurs refroidis par air ou liquide selon les classes d\'époque, cadres tubulaires et conformité historique stricte.' }
-                            ]
-                        },
-                        {
-                            titre: 'Supersport Classic (600 cm³)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Grid dedicated to period and transition middleweight sport motorcycles.' : 'Plateau dédié aux machines sportives de moyenne cylindrée d\'époque et de transition.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'High-revving 600 cm³ engines, sharpened chassis, and track-prepared braking.' : 'Moteurs 600 cm³ à haut régime, châssis affûtés et freinage préparé pour la piste.' }
-                            ]
-                        },
-                        {
-                            titre: 'Superbike Classic (1000 cm³)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier historic class for large-displacement classic and youngtimer machines at a brisk pace.' : 'Catégorie reine des machines historiques et youngtimers de grosse cylindrée à rythme soutenu.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Period 750 to 1000 cm³ engines, reinforced suspension, and tires suited to high speeds.' : 'Moteurs 750 à 1000 cm³ d\'époque, suspensions renforcées et pneumatiques adaptés à la vitesse.' }
-                            ]
-                        },
-                        {
-                            titre: 'Side-Cars Classic',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic sidecar crews racing in heats reserved exclusively for sidecars.' : 'Équipages d\'attelages historiques disputant des manches de vitesse dédiées uniquement aux side-cars.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Low-slung chassis, classic powerplants, and active passenger weight shifts in every corner.' : 'Châssis bas, motorisations classiques et déplacement physique actif du passager dans chaque virage.' }
-                            ]
-                        },
-                        {
-                            titre: 'Endurance Classic (EEC)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Endurance race reserved for classic motorcycles in a dedicated long-distance session.' : 'Épreuve d\'endurance réservée aux motos classiques, disputée sur une session longue dédiée.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Mechanical reliability over time, rider stint changes, and lap-time consistency.' : 'Fiabilité mécanique sur la durée, gestion des relais entre pilotes et régularité des chronos.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'promosport') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Promosport Cups' : 'Coupes de France Promosport'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Promosport is the true gateway to motorcycle road racing in France, featuring spectacular and closely fought battles among top-level amateur riders at Pau-Arnos.' : 'Le Promosport est la véritable porte d\'entrée de la vitesse moto en France, offrant des batailles spectaculaires et serrées entre pilotes amateurs de haut niveau à Pau-Arnos.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'July 25 - 26, 2026' : '25 et 26 Juillet 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'Promo 1000',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier Promosport class bringing together 1000 cm³ hypersport bikes for fiercely contested sprint races.' : 'Catégorie reine des Promosport réunissant des hypersportives 1000 cm³ pour des courses sprint très engagées.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000 cm³ engines (~190–210 hp), track-prepared production chassis, high-endurance braking, and regulated racing tires.' : 'Moteurs 1000 cm³ (~190–210 ch), châssis de série préparés piste, freinage haute endurance et pneus compétition encadrés.' }
-                            ]
-                        },
-                        {
-                            titre: 'Promo Master',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Grid reserved for experienced riders (aged 40 and over) on high-displacement machines.' : 'Plateau réservé aux pilotes expérimentés (40 ans et plus) engagés sur des machines de forte cylindrée.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000 cm³ bikes compliant with Promosport regulations, sharpened chassis setups, and grip management.' : 'Motos 1000 cm³ conformes au règlement Promosport, réglages châssis affûtés et gestion de l\'adhérence.' }
-                            ]
-                        },
-                        {
-                            titre: 'Promo 600',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Developmental and fiercely fought category on 600 cm³ motorcycles demanding precision and corner speed.' : 'Catégorie formatrice et très disputée sur des motos 600 cm³ exigeant précision et vitesse de passage.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '600 cm³ inline-four engines (or admitted equivalents), agile chassis, and suspension tuned for elevation changes.' : 'Moteurs 600 cm³ 4-cylindres (ou équivalents admis), châssis agile et suspensions adaptées aux dénivelés.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Promo Discovery & Promo A2' : 'Promo Découverte & Promo A2',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Introductory and entry-level motorcycle racing formulas enabling structured progression.' : 'Formules d\'initiation et d\'accès à la compétition moto permettant de débuter dans un cadre structuré.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'A2-compliant bikes or discovery machines with controlled power output favoring cornering line learning.' : 'Motos conformes licence A2 ou machines de découverte à puissance maîtrisée favorisant l\'apprentissage des trajectoires.' }
-                            ]
-                        },
-                        {
-                            titre: 'Sportwin',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Grid dedicated to twin-cylinder motorcycles delivering close duels and torque-driven riding.' : 'Plateau réservé aux motos bicylindres offrant des duels serrés et une conduite basée sur le couple.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Mid/large-displacement twin-cylinder engines with regulated preparation and a lively chassis.' : 'Moteurs bicylindres de moyenne/grosse cylindrée à préparation encadrée et châssis vif.' }
-                            ]
-                        },
-                        {
-                            titre: 'Suzuki 8S Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Single-make cup pitting riders against each other on identical sport roadsters.' : 'Coupe monotype opposant les pilotes sur des roadsters sportifs strictement identiques.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '800 cm³ parallel-twin engine (Suzuki GSX-8S) with approved track kit and spec tires.' : 'Bicylindre parallèle 800 cm³ (Suzuki GSX-8S) avec kit piste homologué et pneumatiques imposés.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Kawasaki ZX-4RR Cup' : 'Coupe Kawasaki ZX-4RR',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Brand cup dedicated to a compact sportbike revving to very high engine speeds.' : 'Coupe de marque dédiée à une sportive compacte à très haut régime moteur.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '400 cm³ inline-four engine revving past 15,000 rpm, light chassis, and fast cornering speeds.' : 'Moteur 400 cm³ 4-cylindres en ligne dépassant 15 000 tr/min, châssis léger et passages en courbe rapides.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'fsbk') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Superbike Championship (FSBK)' : 'Championnat de France Superbike (FSBK)'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'FSBK represents the pinnacle of French motorcycle road racing, bringing together top national riders and teams alongside FIM Sidecar World Championship races at Pau-Arnos.' : 'Le FSBK représente le sommet de la vitesse moto en France, réunissant les meilleurs pilotes et équipes nationales ainsi que le Championnat du Monde FIM Side-Car à Pau-Arnos.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'June 19, 20 & 21, 2026' : '19, 20 et 21 Juin 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFM / Moto Club Pau-Arnos</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'Superbike (1000 cm³)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier class of the French motorcycle championship bringing together top national riders and teams.' : 'Catégorie reine du championnat de France moto regroupant les meilleurs pilotes et teams nationaux.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000 cm³ machines (~200+ hp), advanced racing electronics, racing suspension, and high-performance braking.' : 'Machines 1000 cm³ (~200+ ch), électronique de course évoluée, suspensions racing et freinage haute performance.' }
-                            ]
-                        },
-                        {
-                            titre: 'Supersport (600 cm³ & Équivalents)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Direct feeder class to Superbike featuring fast races and tight pack battles.' : 'Antichambre directe du Superbike avec des courses rapides et des bagarres serrées en peloton.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '600 cm³ bikes (and equivalent displacements per FFM/FIM rules), strong top-end power, and corner agility.' : 'Motos 600 cm³ (et cylindrées équivalentes selon règlement FFM/FIM), forte allonge moteur et agilité en courbe.' }
-                            ]
-                        },
-                        {
-                            titre: 'Yamaha Challenge 700',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Single-make cup dedicated to 700 cm³ twin-cylinder bikes highlighting slipstreaming and riding finesse.' : 'Coupe monotype dédiée aux bicylindres 700 cm³ mettant en avant l\'aspiration et la finesse de pilotage.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '700 cm³ twin-cylinder engine (Yamaha R7) with controlled technical regulations and compact chassis.' : 'Moteur bicylindre 700 cm³ (Yamaha R7) à règlement technique contrôlé et châssis compact.' }
-                            ]
-                        },
-                        {
-                            titre: 'Moto 4 OGP / Pre Moto 4',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Training formula dedicated to young riders preparing for higher categories.' : 'Formule de formation dédiée aux jeunes pilotes préparant leur accès aux catégories supérieures.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Lightweight small-displacement machines with a compact chassis, ideal for late braking and line work.' : 'Machines légères de petite cylindrée à châssis compact, idéales pour travailler le freinage tardif et les trajectoires.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Side-Car (French & FIM World Championship)' : 'Side-Car (Championnat de France & Mondial FIM)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'National and international sidecar races run in heats reserved exclusively for sidecars.' : 'Courses de side-cars nationales et internationales disputées sur des manches exclusivement réservées aux attelages.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Low-slung chassis, powerful engines, and constant physical commitment from both driver and passenger.' : 'Châssis bas surbaissés, motorisations puissantes et engagement physique permanent du duo pilote/passager.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                            <img src="photos-motos/départ-fsbk.jpg" alt="FSBK Start" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
-                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                    </div>
-                `;
-            }
-            else if (nomEvent === 'werc') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Week-End Racing Cup Dunlop GP Racer</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'The WERC combines sprint races and endurance formats at Pau-Arnos, showcasing dedicated grids across multiple motorcycle classes.' : 'Le WERC associe manches de vitesse et formats d\'endurance à Pau-Arnos, avec des plateaux dédiés selon les catégories motos.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 2 - 3, 2026' : '2 et 3 Mai 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'Promotion Cup 1000 Dunlop',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Flagship 1000 cm³ class combining sprint heats and a one-hour endurance race with pit stops.' : 'Catégorie phare en 1000 cm³ mêlant manches sprint et course d\'endurance d\'une heure avec arrêt au stand.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000 cm³ hypersport bikes (~200 hp), mandatory Dunlop GP Racer tires, and tire wear management.' : 'Hypersportives 1000 cm³ (~200 ch), pneus Dunlop GP Racer imposés et gestion de l\'usure.' }
-                            ]
-                        },
-                        {
-                            titre: 'Promotion Cup 600 Dunlop',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? '600 cm³ promotion class pairing pack speed with one-hour solo endurance.' : 'Catégorie de promotion en 600 cm³ alliant vitesse en peloton et endurance solo d\'une heure.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '600 cm³ motorcycles under regulated rules, mandatory Dunlop tires, and stint consistency.' : 'Motos 600 cm³ à règlement encadré, pneus Dunlop imposés et constance sur les relais.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'French Roadster Cup' : 'Coupe de France Roadster Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Lively races dedicated to unfaired roadster motorcycles.' : 'Courses animées dédiées aux motos de type roadster sans carénage intégral.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Wide handlebars providing strong leverage, corner agility, and direct wind blast on straights.' : 'Guidon large offrant un fort bras de levier, agilité en courbe et forte prise au vent en ligne droite.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'French Twin Cup Trophy' : 'Trophée de France Twin Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Highly balanced twin-cylinder formula encouraging close pack battles.' : 'Formule monotype/bicylindre très homogène favorisant les luttes rapprochées en peloton.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '~650–700 cm³ twin-cylinder engines under restrictive rules and corner carry speed.' : 'Moteurs bicylindres ~650–700 cm³ à règlement restrictif et vitesse de passage en virage.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                            <video preload="auto" poster="photos_arnos1/arnos1.jpg" data-video-src="photos_arnos1/arnos16.mp4" autoplay loop muted playsinline class="w-full h-full object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                                <source src="photos_arnos1/arnos16.mp4" type="video/mp4">
-                            </video>
-                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                    </div>
-                `;
-            }
-            else if (nomEvent === 'trophee_arnos') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Pau Arnos Trophy' : 'Trophée Pau Arnos'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Organized by the local motorcycle club on the 3,030-meter Pau-Arnos layout, the Pau Arnos Trophy runs separate sprint and endurance grids across the weekend.' : 'Organisé par le club local sur le tracé de 3 030 mètres de Pau-Arnos, le Trophée Pau Arnos enchaîne des manches de vitesse et d\'endurance sur des plateaux distincts.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 23 - 24, 2026' : '23 et 24 Mai 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Club Moto Pau-Arnos</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'CLNA 600',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Nouvelle-Aquitaine League Championship sprint heat reserved for 600 cm³ motorcycles.' : 'Manche de vitesse du Championnat de Ligue Nouvelle-Aquitaine réservée aux motos 600 cm³.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '600 cm³ machines, line precision, and drive across the 11 turns of the track.' : 'Machines 600 cm³, précision de trajectoire et motricité sur les 11 virages du tracé.' }
-                            ]
-                        },
-                        {
-                            titre: 'CLNA 1000',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Nouvelle-Aquitaine League Championship sprint heat reserved for large-displacement 1000 cm³ bikes.' : 'Manche de vitesse du Championnat de Ligue Nouvelle-Aquitaine réservée aux grosses cylindrées 1000 cm³.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '1000 cm³ motorcycles, hard braking management, and acceleration on camber changes.' : 'Motos 1000 cm³, gestion des freinages appuyés et des relances en dévers.' }
-                            ]
-                        },
-                        {
-                            titre: '500 Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Cost-controlled, fiercely contested formula pitting 500 cm³ bikes against each other in tight packs.' : 'Formule économique et très disputée opposant des motos de 500 cm³ en peloton serré.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Near-stock 500 cm³ twins, contained weight, and carrying corner speed.' : 'Bicylindres 500 cm³ proches de l\'origine, poids contenu et conservation de la vitesse de passage en virage.' }
-                            ]
-                        },
-                        {
-                            titre: 'Side-Cars',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Sprint heats dedicated to sidecar crews on the hilly Pau-Arnos layout.' : 'Manches de vitesse dédiées aux équipages side-cars sur le tracé vallonné de Pau-Arnos.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Racing outfits, specific lines, and rider/passenger coordination.' : 'Attelages de course, trajectoires spécifiques et coordination pilote/passager.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'CLNA Endurance (4 Hours)' : 'Endurance CLNA (4 Heures)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Four-hour motorcycle endurance race run by teams in a dedicated long session.' : 'Épreuve d\'endurance moto de 4 heures disputée en équipage sur une session longue dédiée.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Rider stints, pit stops, tire management, and long-run consistency.' : 'Relais pilotes, ravitaillements, gestion des pneumatiques et régularité sur la durée.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'albi') {
+            if (nomEvent === 'albi') {
                 contentDesc.innerHTML = `
                     <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Albi Truck Grand Prix 2026' : "Grand Prix Camions d'Albi 2026"}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'The Albi Truck Grand Prix is the finale of the French Truck Racing Championship, accompanied by spectacular support races including the famous Legends Cars Cup.' : 'Le Grand Prix Camions d\'Albi 2026 est la finale du Championnat de France Camions, accompagnée d\'épreuves de soutien spectaculaires dont la célèbre Legends Cars Cup.'}
-                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'October 9 - 10, 2026' : '9 et 10 octobre 2026'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit d'Albi, Le Séquestre ${btnCarte('Circuit d Albi, Le Sequestre')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,565 meters / 14 turns' : '3 565 mètres / 14 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA & FranceRoutes</li>
-                        </ul>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
+                        <p class="text-zinc-400 text-sm">Circuit d'Albi ${btnCarte('Circuit d Albi, Le Sequestre')}</p>
                     </div>
                     ${renderPlateaux([
-                        {
-                            titre: en ? 'French Truck Championship' : 'Championnat de France Camions',
-                            points: [
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '5.3 tons minimum weight, 1000–1200 hp turbodiesel engines.' : 'Poids minimum 5,3 tonnes. Moteurs turbodiesel 1000 à 1200 ch.' },
-                                { label: en ? 'Safety:' : 'Sécurité :', texte: en ? 'Speed limited to 160 km/h, water-cooled brakes.' : 'Vitesse bridée à 160 km/h. Refroidissement des freins à eau.' }
-                            ]
-                        },
-                        {
-                            titre: 'Legends Cars Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? '5/8-scale replicas of 1930s/40s American classics.' : 'Répliques de vieilles gloires américaines des années 30/40.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Ultra-light (480 kg), Yamaha 3-cylinder motorcycle engines (~140 hp).' : 'Ultra-légers (480 kg), moteurs de moto Yamaha 3 cylindres (~140 ch).' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/albi.png" alt="Albi" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = `
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                            <video preload="auto" poster="photos-albi/albi1.jpg" data-video-src="photos-albi/albi4.mp4" autoplay loop muted playsinline class="w-full h-full object-cover media-element pointer-events-none group-hover:scale-105 transition-transform duration-700 ease-in-out">
-                                <source src="photos-albi/albi4.mp4" type="video/mp4">
-                            </video>
-                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                        <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                            <img src="photos-albi/albi1.jpg" alt="Albi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
-                            <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                        </div>
-                    </div>
-                `;
-            }
-            else if (nomEvent === 'Tour Auto 2024' || nomEvent === 'Tour Auto 2026') {
+                        { titre: 'Championnat de France Camions', points: [{ label: 'Technique :', texte: 'Poids minimum 5,3 tonnes, turbodiesel 1000–1200 ch, bridé à 160 km/h.' }] },
+                        { titre: 'Legends Cars Cup', points: [{ label: 'Technique :', texte: '480 kg, moteur Yamaha 3 cylindres (~140 ch).' }] }
+                    ])}`;
+                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('albi')));
+            } else if (nomEvent === 'Tour Auto 2024') {
                 contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Tour Auto</h3>
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Tour Auto 2024</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'One of the world\'s most prestigious historic rallies, combining road stages and circuit heats on distinct competition and regularity grids.' : 'Le Tour Auto est l\'un des rallyes historiques les plus prestigieux au monde, associant épreuves routières et manches circuit sur des plateaux distincts en compétition et régularité.'}
-                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> Peter Auto</li>
-                        </ul>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
+                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
                     </div>
                     ${renderPlateaux([
-                        {
-                            titre: en ? 'VHC Competition' : 'VHC Compétition',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic competition cars entered in timed stages with classification by elapsed time.' : 'Voitures historiques de compétition engagées sur les épreuves chronométrées avec classement au temps.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Prepared period cars (historic GT and touring), manual gearboxes, and chassis tuned for hard attack.' : 'Autos d\'époque préparées (GT et tourisme historiques), boîtes manuelles et châssis adaptés à l\'attaque.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Historic Prototypes' : 'Prototypes Historiques',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Iconic sports prototypes that shaped endurance and Tour de France automobile history.' : 'Sport-prototypes emblématiques ayant marqué les grandes heures de l\'endurance et du Tour de France automobile.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Lightweight chassis, refined weight distribution, and high power-to-weight ratios.' : 'Châssis légers, répartition des masses travaillée et rapport poids/puissance élevé.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Regularity (VHRS)' : 'Régularité (VHRS)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Events based on adhering to a set target average speed rather than pure top speed.' : 'Épreuves basées sur le respect d\'une moyenne cible imposée plutôt que sur la vitesse pure.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Average speed control, stopwatch/trip reading, and consistent pace through every sector.' : 'Maîtrise des moyennes, lecture du chronomètre et régularité du rythme sur chaque secteur.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Coupe de France des Circuits') {
+                        { titre: 'VHC Compétition & Prototypes', points: [{ label: 'Concept :', texte: 'Épreuves chronométrées sur route et circuit.' }] },
+                        { titre: 'Régularité (VHRS)', points: [{ label: 'Concept :', texte: 'Respect de la moyenne imposée.' }] }
+                    ])}`;
+                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('tour-auto-24')));
+            } else {
                 contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'French Circuit Cup' : 'Coupe de France des Circuits'}</h3>
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${nomEvent}</h3>
                     <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'National circuit meeting at Pau-Arnos running separate grids for GT, sports prototypes, single-seaters, Twin\'Cup, and HTCC.' : 'Meeting national sur le circuit de Pau-Arnos avec des plateaux distincts pour les GT, sport prototypes, monoplaces, Twin\'Cup et HTCC.'}
-                    </p>
                     <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> FFSA / ASAC Basco-Béarnais</li>
-                        </ul>
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
+                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
                     </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'GT',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Grid dedicated to Grand Tourisme cars running sprint races on the hilly track.' : 'Plateau dédié aux voitures de Grand Tourisme disputant des courses sprint sur le tracé vallonné.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Strong engine power, hard braking, and traction across camber changes.' : 'Forte puissance moteur, freinage appuyé et motricité sur les changements d\'appuis.' }
-                            ]
-                        },
-                        {
-                            titre: 'Sport Prototypes',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Agile lightweight prototypes competing in their own race grid.' : 'Prototypes légers à forte agilité évoluant dans leur propre plateau de course.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Aerodynamic downforce, low mass, and high cornering speeds in fast bends.' : 'Appuis aérodynamiques, faible masse et vitesses de passage élevées dans les courbes rapides.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Single-Seaters (Monoplaces)' : 'Monoplaces',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Open-wheel races demanding placement precision and braking commitment.' : 'Courses à roues découvertes exigeant précision de placement et engagement au freinage.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Light chassis, low inertia, and fine grip reading.' : 'Châssis léger, faible inertie et lecture fine de l\'adhérence.' }
-                            ]
-                        },
-                        {
-                            titre: "Twin'Cup",
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Compact, closely fought formula focused on slipstreaming and pack battles.' : 'Formule compacte et très disputée mettant l\'accent sur l\'aspiration et les batailles en paquet.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Small footprint, crisp acceleration out of bends, and carrying momentum.' : 'Gabarit réduit, relances nerveuses et conservation de l\'élan dans les enchaînements.' }
-                            ]
-                        },
-                        {
-                            titre: 'HTCC (Historique Tourisme Champion Car)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic grid featuring 1970s and 1980s touring sedans on track.' : 'Plateau historique mettant en piste des berlines de tourisme des années 1970 et 1980.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Classic powertrains, manual gearboxes, and chassis balance suited to elevation changes.' : 'Mécaniques classiques, boîtes manuelles et équilibre châssis adapté aux variations de relief.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Caterham & Open Formula' || nomEvent === 'Caterham Cup 2024') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${nomEvent === 'Caterham Cup 2024' ? 'Caterham Compétition & Legends Cars' : 'Caterham & Open Formula'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'One-make Caterham grids and complementary grids running on the 3,030-meter Pau-Arnos circuit.' : 'Plateaux monomarques Caterham et catégories associées sur le tracé de 3 030 mètres de Pau-Arnos.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${nomEvent === 'Caterham Cup 2024' ? (en ? 'April 20 - 21, 2024' : '20 et 21 Avril 2024') : (en ? 'March 28 - 29, 2026' : '28 et 29 Mars 2026')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '3,030 meters / 11 turns' : '3 030 mètres / 11 virages'}</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'Caterham Academy',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Entry-level formula reserved for novice drivers with no prior car racing experience.' : 'Formule d\'accès réservée aux pilotes débutants n\'ayant jamais couru en compétition automobile.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Ultra-light tubular chassis, 1.6L engine (~135 hp), 5-speed manual gearbox, road-legal semi-slicks, and no electronic aids.' : 'Châssis tubulaire ultra-léger, moteur 1.6L (~135 ch), boîte manuelle 5 vitesses, pneus semi-slicks homologués route et absence totale d\'aides électroniques.' }
-                            ]
-                        },
-                        {
-                            titre: 'Caterham Roadsport',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Intermediate class prioritizing pure driving, slipstreaming, and tight pack battles.' : 'Catégorie intermédiaire privilégiant le pilotage pur, l\'aspiration et les batailles en peloton très serrées.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Track-prepared Seven chassis (~135 hp), limited-slip differential, adjustable sport suspension, and dedicated racing tires.' : 'Châssis Seven préparé piste (~135 ch), différentiel à glissement limité, suspensions sport réglables et pneumatiques compétition dédiés.' }
-                            ]
-                        },
-                        {
-                            titre: 'Caterham 340R',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Punchy intermediate formula offering strong balance between agility, performance, and controlled budget.' : 'Formule intermédiaire musclée offrant un excellent compromis entre agilité, performances et budget maîtrisé.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '2.0L naturally aspirated engine (~170 hp) for a ~500 kg featherweight chassis, 5-speed gearbox, and uprated brakes.' : 'Moteur 2.0L atmosphérique (~170 ch) pour un poids plume d\'environ 500 kg, boîte 5 rapports et freinage renforcé.' }
-                            ]
-                        },
-                        {
-                            titre: 'Caterham 420R',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier tier of the French Caterham cup, posting fast lap times on technical tracks like Pau-Arnos.' : 'Catégorie reine de la coupe Caterham en France, avec des chronos rapides sur les tracés techniques comme Pau-Arnos.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '2.0L Ford Duratec engine (~175–210 hp depending on cup spec), 6-speed Sadev sequential gearbox, wide chassis, and Avon slicks.' : 'Moteur Ford Duratec 2.0L (~175–210 ch selon configuration coupe), boîte séquentielle Sadev 6 rapports, châssis voie large et slicks Avon.' }
-                            ]
-                        },
-                        nomEvent === 'Caterham Cup 2024'
-                            ? {
-                                titre: 'Legends Cars Cup',
-                                points: [
-                                    { label: en ? 'Concept:' : 'Concept :', texte: en ? '5/8-scale replicas of 1930s/40s American coupes and sedans delivering lively pack racing.' : 'Répliques à l\'échelle 5/8 de coupés et berlines américains des années 1930–1940 offrant des courses en peloton très animées.' },
-                                    { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Ultra-light tubular chassis (480 kg), front-mounted Yamaha 3-cylinder motorcycle engine (~140 hp), rear-wheel drive, and sequential gearbox.' : 'Châssis tubulaire ultra-léger (480 kg), moteur moto Yamaha 3 cylindres (~140 ch) à l\'avant, propulsion et boîte séquentielle.' }
-                                ]
-                            }
-                            : {
-                                titre: 'Open Formula (Monoplaces)',
-                                points: [
-                                    { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Open single-seater grid bringing together Formula Ford and Formula Renault on circuit.' : 'Plateau ouvert de monoplaces rassemblant Formule Ford et Formule Renault sur circuit.' },
-                                    { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Lightweight single-seaters (420 to 460 kg), late braking, and high cornering speeds in fast bends.' : 'Monoplaces légères (420 à 460 kg), freinages tardifs et vitesses de passage élevées dans les courbes rapides.' }
-                                ]
-                            }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-Arnos.png" alt="Pau-Arnos" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Pau GP 2023') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? '80th Pau Grand Prix' : '80e Grand Prix de Pau'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Historic street circuit racing on the 2,760-meter Pau city layout with separate grids for TCR Europe, Caterham 420R, FFSA F4, Funyo Super Challenge, and Twin\'Cup.' : 'Courses sur le circuit urbain de Pau (2 760 mètres) avec des plateaux distincts pour le TCR Europe, les Caterham 420R, la FFSA F4, le Funyo Super Challenge et la Twin\'Cup.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 12 - 14, 2023' : '12 - 14 Mai 2023'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Pau (${en ? 'City Center' : 'Centre-ville'}) ${btnCarte('Circuit de Pau-Ville')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '2,760 meters / 15 turns' : '2 760 mètres / 15 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> ASAC Basco-Béarnais</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: 'TCR Europe',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'International touring car grid running the headline modern Grand Prix races on the Pau street circuit.' : 'Plateau international de voitures de tourisme disputant les courses phares du Grand Prix moderne sur le tracé urbain de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Front-wheel-drive turbocharged TCR touring cars (~340–350 hp), sequential gearboxes, sharpened chassis, and heavy braking between street barriers.' : 'Berlines de tourisme TCR traction avant suralimentées (~340–350 ch), boîtes séquentielles, châssis affûtés et freinage sollicité entre les rails urbains.' }
-                            ]
-                        },
-                        {
-                            titre: 'Caterham 420R',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Top tier of the French Caterham cup delivering closely fought, committed races on the Pau street circuit.' : 'Catégorie de pointe de la coupe Caterham en France offrant des courses très disputées et engagées sur le tracé urbain de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? '2.0L Ford Duratec engine (~175–210 hp depending on cup spec), 6-speed Sadev sequential gearbox, wide chassis, and racing slicks.' : 'Moteur Ford Duratec 2.0L (~175–210 ch selon configuration coupe), boîte séquentielle Sadev 6 rapports, châssis voie large et slicks compétition.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'FFSA F4 French Championship' : 'Championnat de France FFSA F4',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Federal feeder formula dedicated to young single-seater talents on the historic street circuit.' : 'Formule de promotion fédérale dédiée aux jeunes talents de la monoplace sur le circuit urbain historique.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Spec carbon-chassis single-seaters, naturally aspirated engine, and sequential gearbox demanding precision and consistency.' : 'Monoplaces monotypes à châssis carbone, moteur atmosphérique et boîte séquentielle exigeant précision et régularité.' }
-                            ]
-                        },
-                        {
-                            titre: 'Funyo Super Challenge',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Lightweight sports-prototype races run on the Pau street circuit.' : 'Courses de sport-prototypes légers disputées sur le circuit urbain de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Light tubular-chassis prototypes, naturally aspirated engine, and agility through tight corners.' : 'Prototypes à châssis tubulaire léger, moteur atmosphérique et agilité dans les virages serrés.' }
-                            ]
-                        },
-                        {
-                            titre: "Twin'Cup",
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Compact, closely contested grid emphasizing slipstreaming and pack battles through the streets of Pau.' : 'Plateau compact et très disputé mettant l\'accent sur l\'aspiration et les luttes en peloton dans les rues de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Agile compact cars, crisp acceleration, and carrying momentum between street braking zones.' : 'Petites autos agiles à gabarit contenu, relances vives et conservation de l\'élan entre deux freinages urbains.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-ville.jpg" alt="Pau Street Circuit" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Pau GP Classic 2023') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Pau Classic Grand Prix</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Historic racing across separate grids on the Pau street circuit, from pre-war cars to Formula Ford, Ferdinand Cup, Historic Endurance, HTCC Grp 1, Legends Cars Cup, and Pau Legends.' : 'Courses et plateaux historiques distincts sur le circuit urbain de Pau, des avant-guerre à la Formule Ford, Ferdinand Cup, Historic Endurance, HTCC Grp 1, Legends Cars Cup et Légendes de Pau.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'May 19 - 21, 2023' : '19 - 21 Mai 2023'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Pau (${en ? 'City Center' : 'Centre-ville'}) ${btnCarte('Circuit de Pau-Ville')}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblTrack}</strong> ${en ? '2,760 meters / 15 turns' : '2 760 mètres / 15 virages'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblOrg}</strong> ASAC Basco-Béarnais & HVM Racing</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: en ? 'Pre-War Queens (1920–1930)' : 'Reines d\'Avant-Guerre (1920–1930)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Pre-war racing and sports cars (Bugatti, Delahaye, Austin Seven, and period models) running on the historic street circuit.' : 'Autos de course et de sport d\'avant-guerre (Bugatti, Delahaye, Austin Seven et modèles d\'époque) roulant sur le tracé urbain historique.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Narrow chassis, leaf-spring suspension, cable or rod mechanical brakes, and manual mechanical management.' : 'Châssis étroits, suspensions à lames, freins mécaniques à câbles ou tringles et gestion manuelle de la mécanique.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Formula Ford (Series A & B)' : 'Formule Ford (Séries A & B)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Wingless historic single-seaters running lively heats between the Pau barriers.' : 'Monoplaces historiques sans aileron disputant des manches très animées entre les rails de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Light tubular chassis, 1600 cm³ Ford engines, manual gearboxes, and purely mechanical grip.' : 'Châssis tubulaires légers, moteurs Ford 1600 cm³, boîtes mécaniques et grip purement mécanique.' }
-                            ]
-                        },
-                        {
-                            titre: 'Ferdinand Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Cup dedicated to competition and collector Porsche models on the city circuit.' : 'Coupe dédiée aux modèles Porsche de compétition et de collection sur le circuit en ville.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Varied Porsche layouts (911, 964 RSR, 3.0L RSR, 944/924), enduring braking, and corner-exit traction.' : 'Architectures Porsche variées (911, 964 RSR, 3.0L RSR, 944/924), freinage endurant et motricité en relance.' }
-                            ]
-                        },
-                        {
-                            titre: 'Historic Endurance (Pré-66 & Pré-76/77)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic endurance grids bringing together 1960s and 1970s GT and sports cars.' : 'Plateaux d\'endurance historique regroupant des GT et voitures de sport des années 1960 et 1970.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Varied weight balance between agile smaller cars and high-power displacements, reliability, and stint consistency.' : 'Répartition des masses variée entre petites voitures agiles et grosses cylindrées puissantes, fiabilité et constance sur la durée.' }
-                            ]
-                        },
-                        {
-                            titre: 'HTCC Groupe 1',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Classic touring sedans and coupes prepared to Group 1 rules on the street circuit.' : 'Berlines de tourisme et coupés classiques préparés Groupe 1 engagés sur le circuit urbain.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Sharpened period powertrains, manual gearboxes, and brake/tire management over a bumpy street layout.' : 'Mécaniques d\'époque affûtées, boîtes manuelles et gestion des freins et pneus sur un tracé bosselé.' }
-                            ]
-                        },
-                        {
-                            titre: 'Legends Cars Cup',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? '5/8-scale replicas of 1930s/40s American coupes and sedans delivering close racing through the streets of Pau.' : 'Répliques à l\'échelle 5/8 de coupés et berlines américains des années 1930–1940 offrant des courses très serrées dans les rues de Pau.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Ultra-light tubular chassis (480 kg), front-mounted Yamaha 3-cylinder motorcycle engine (~140 hp), rear-wheel drive, and sequential gearbox.' : 'Châssis tubulaire ultra-léger (480 kg), moteur moto Yamaha 3 cylindres (~140 ch) à l\'avant, propulsion et boîte séquentielle.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Pau Legends & Formula Renault' : 'Légendes de Pau & Formule Renault',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Historic single-seaters (F1, F2, Formula Renault) and iconic cars from Pau racing history on track.' : 'Monoplaces historiques (F1, F2, Formule Renault) et autos emblématiques de l\'histoire paloise en piste.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Period single-seater chassis, setups adapted to the street track, and distinctive mechanical engine notes.' : 'Châssis monoplaces d\'époque, réglages adaptés au tracé urbain et sonorités mécaniques caractéristiques.' }
-                            ]
-                        }
-                    ])}
-                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-4 font-racing uppercase tracking-wider border-b border-white/10 pb-2">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-2 md:p-4 flex justify-center border border-white/10 rounded-lg">
-                        <img src="map_circuits/Pau-ville.jpg" alt="Pau Street Circuit" class="w-full max-w-sm object-contain">
-                    </div>
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'GP de Saint-Émilion') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">${en ? 'Saint-Émilion Pre-War GP' : 'GP de Saint-Émilion'}</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'An exceptional event celebrating pre-war automotive heritage (Bugatti, Amilcar, Delage) in the heart of the Bordeaux vineyards.' : 'Un événement d\'exception célébrant le patrimoine automobile d\'avant-guerre (Bugatti, Amilcar, Delage) au cœur des vignobles bordelais.'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'June 27, 2025' : '27 Juin 2025'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Saint-Émilion (Gironde) ${btnCarte('Saint-Emilion, Gironde')}</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: en ? 'Pre-War Racing & Sport Cars (1920–1930)' : 'Course & Sport Avant-Guerre (1920–1930)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Heritage gathering dedicated to pre-war automobiles (Bugatti, Amilcar, Delage, and period models).' : 'Rassemblement patrimonial consacré aux automobiles d\'avant-guerre (Bugatti, Amilcar, Delage et modèles d\'époque).' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Narrow chassis, leaf-spring suspension, cable or rod mechanical brakes, and manual mechanical control.' : 'Châssis étroits, suspensions à lames, freins mécaniques à câbles ou tringles et gestion manuelle de la mécanique.' }
-                            ]
-                        }
-                    ])}
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Rallye d\'Orthez 2023') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Rallye d'Orthez-Béarn</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'French Cross-Country Rally round around Orthez with separate classes for T1A buggies/4x4 prototypes, T2 production/modified 4x4s, and T3/T4 SSVs.' : 'Manche du Championnat de France des Rallyes Tout-Terrain autour d\'Orthez avec des classes distinctes pour les Buggies/Protos 4x4 (T1A), 4x4 de Série/Modifiés (T2) et SSV (T3/T4).'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'August 4 - 6, 2023' : '4 - 6 Août 2023'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Orthez ${btnCarte('Orthez, France')}</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: en ? 'Buggies & 4x4 Prototypes (T1A)' : 'Buggies & Prototypes 4x4 (T1A)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier off-road rally class gathering the highest-performing tubular chassis.' : 'Catégorie reine du rallye tout-terrain regroupant les châssis tubulaires les plus performants.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Four-wheel or two-wheel drive with long suspension travel, powerful engines, and multi-tubular chassis.' : 'Transmission intégrale ou deux roues motrices à très grand débattement, moteurs puissants et châssis multitubulaires.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Production & Modified 4x4 (T2)' : '4x4 de Série & Modifiés (T2)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Off-road vehicles derived from production models tackling dirt stages.' : 'Véhicules tout-terrain dérivés de modèles de série engagés sur les spéciales terre.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Stock chassis and bodywork retained, reinforced suspension, and underbody skid protection.' : 'Châssis et carrosserie d\'origine conservés, suspensions renforcées et protections de soubassement.' }
-                            ]
-                        },
-                        {
-                            titre: 'SSV (T3 / T4)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Lightweight, highly agile vehicles delivering a fast pace on narrow, winding tracks.' : 'Véhicules légers ultra-agiles offrant un rythme très élevé dans les chemins étroits et sinueux.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Low weight, all-wheel drive, CVT or sequential gearbox, and generous suspension travel.' : 'Poids réduit, transmission intégrale, variateur ou boîte séquentielle et débattements de suspension importants.' }
-                            ]
-                        }
-                    ])}
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else if (nomEvent === 'Rallye du Barétous 2023') {
-                contentDesc.innerHTML = `
-                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Rallye du Barétous</h3>
-                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
-                    <p class="text-zinc-300 mb-4 text-sm md:text-base leading-relaxed">
-                        ${en ? 'Cross-country rally stages in the Barétous valley with separate classes for T1A buggies/4x4 prototypes, T2 production/modified 4x4s, and T3/T4 SSVs.' : 'Spéciales tout-terrain dans la vallée du Barétous avec des classes distinctes pour les Buggies/Protos 4x4 (T1A), 4x4 de Série/Modifiés (T2) et SSV (T3/T4).'}
-                    </p>
-                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
-                        <h4 class="text-xl md:text-2xl font-bold text-white mb-4 font-racing tracking-wide">${lblSpecs}</h4>
-                        <ul class="list-none text-zinc-400 text-sm space-y-2">
-                            <li><strong class="text-zinc-200 uppercase">${lblDates}</strong> ${en ? 'June 16 - 18, 2023' : '16 - 18 Juin 2023'}</li>
-                            <li><strong class="text-zinc-200 uppercase">${lblLoc}</strong> Lanne-en-Barétous, Aramits ${btnCarte('Lanne-en-Baretous')}</li>
-                        </ul>
-                    </div>
-                    ${renderPlateaux([
-                        {
-                            titre: en ? 'Buggies & 4x4 Prototypes (T1A)' : 'Buggies & Prototypes 4x4 (T1A)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Premier off-road championship class tackling technical Barétous valley stages.' : 'Catégorie reine du championnat tout-terrain affrontant les spéciales techniques de la vallée du Barétous.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Reinforced running gear, high-endurance dampers, and traction on gravel tracks.' : 'Trains roulants renforcés, amortisseurs haute endurance et motricité sur pistes caillouteuses.' }
-                            ]
-                        },
-                        {
-                            titre: en ? 'Production & Modified 4x4 (T2)' : '4x4 de Série & Modifiés (T2)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Near-production off-road vehicles contesting the same stages under regulated rules.' : 'Véhicules tout-terrain proches de la série disputant les mêmes spéciales avec un règlement encadré.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Reliability-focused powertrains, optimized ground clearance, and reinforced dirt tires.' : 'Mécaniques fiabilisées, garde au sol optimisée et pneumatiques terre renforcés.' }
-                            ]
-                        },
-                        {
-                            titre: 'SSV (T3 / T4)',
-                            points: [
-                                { label: en ? 'Concept:' : 'Concept :', texte: en ? 'Spectacular, responsive class suited to foothill hairpins and accelerations.' : 'Catégorie spectaculaire et nerveuse particulièrement à l\'aise dans les relances et lacets de piémont.' },
-                                { label: en ? 'Technique:' : 'Technique :', texte: en ? 'Low inertia, low center of gravity, and agility across changing grip levels.' : 'Faible inertie, centre de gravité bas et agilité sur les changements d\'adhérence.' }
-                            ]
-                        }
-                    ])}
-                `;
-                contentPhoto.innerHTML = prepGallery;
-            }
-            else {
-                contentDesc.innerHTML = `<div class="text-center py-16"><h4 class="text-3xl md:text-5xl font-bold text-red-500 mb-4 font-racing tracking-wider uppercase">${nomEvent}</h4><p class="text-zinc-400 font-bold uppercase">${en ? 'Details coming soon' : 'Fiche en cours'}</p></div>`;
+                    <h4 class="text-2xl font-bold text-white mb-4 font-racing">${lblLayout}</h4>
+                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" class="w-full max-w-sm object-contain"></div>`;
                 contentPhoto.innerHTML = prepGallery;
             }
 
-            alertBox.classList.add('show');
-            alertOverlay.classList.remove('hidden');
-            alertBox.scrollTop = 0;
-            contentDesc.scrollTop = 0;
-            contentPhoto.scrollTop = 0;
+            alertBox.classList.add('show'); alertOverlay.classList.remove('hidden');
+            alertBox.scrollTop = 0; contentDesc.scrollTop = 0; contentPhoto.scrollTop = 0;
             lockBackgroundScroll();
             setTimeout(() => alertOverlay.classList.remove('opacity-0'), 10);
         }
@@ -1769,12 +849,8 @@
             currentMeetingOpen = null;
             const alertBox = document.getElementById('alert-box');
             const alertOverlay = document.getElementById('alert-overlay');
-            alertBox.classList.remove('show');
-            alertOverlay.classList.add('opacity-0');
-            setTimeout(() => {
-                alertOverlay.classList.add('hidden');
-                unlockBackgroundScroll();
-            }, 300);
+            alertBox.classList.remove('show'); alertOverlay.classList.add('opacity-0');
+            setTimeout(() => { alertOverlay.classList.add('hidden'); unlockBackgroundScroll(); }, 300);
         }
     </script>
 </body>
