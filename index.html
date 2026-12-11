@@ -184,9 +184,9 @@
     <!-- HERO -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#09090b]">
         <div id="hero-slider" class="absolute inset-0 z-0">
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header 1.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header 2.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header 3.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.jpg');"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
@@ -529,26 +529,27 @@
     </footer>
 
     <script>
-        // Catalogue centralisé (sans vidéos ; 4ans.jpg exclu ici et réservé à about.html)
+        // Catalogue centralisé (sans vidéos ; 4_ans.jpg exclu ici et réservé à about.html)
         const mediaCatalog = [
-            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Arnos 1', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Arnos 14', places: ['home', 'gallery'] },
-            ...['nogaro1.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
+            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
+            ...['nogaro1_2.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
             })),
-            { type: 'img', src: 'photos_pau/pau1.jpg', alt: 'Pau 1', places: ['home', 'gallery'] },
-            ...['stemilion1.jpg', 'stemilion2.jpg'].map((f, i) => ({
+            { type: 'img', src: 'photos_pau/pau1.png', alt: 'Alfa Romeo Giulia FIA ETCR - Pau', places: ['home', 'gallery'] },
+            ...['stemilion1.jpg', 'stemilion2.jpg', 'stemilion3.jpg', 'stemilion4.jpg', 'stemilion5.jpg', 'stemilion6.jpg', 'stemilion7.jpg', 'stemilion8.jpg', 'stemilion9.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
             })),
-            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Tour Auto 1', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2', places: ['home', 'gallery', 'tour-auto-24'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
             ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
                 type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
             })),
-            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Action piste', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Safety Car', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire', places: ['home', 'gallery'] }
+            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
+            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
         ];
 
         function shuffleArray(arr) {
@@ -570,8 +571,8 @@
                     <img
                         src="${encodeURI(item.src)}"
                         alt="${item.alt}"
-                        loading="lazy"
-                        onerror="this.closest('.media-container').remove();"
+                        loading="eager"
+                        onerror="console.warn('404 image:', this.src); const c = this.closest('.media-container'); if (c) c.style.display='none';"
                         class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     >
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
@@ -770,7 +771,7 @@
         function renderPhotoCards(items) {
             return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${items.map(it => `
                 <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                    <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="this.closest('.media-container').remove();" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
+                    <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="const c = this.closest('.media-container'); if (c) c.style.display='none';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
                 </div>
             `).join('')}</div>`;
@@ -816,6 +817,18 @@
                         { titre: 'Legends Cars Cup', points: [{ label: 'Technique :', texte: '480 kg, moteur Yamaha 3 cylindres (~140 ch).' }] }
                     ])}`;
                 contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('albi')));
+            } else if (nomEvent === 'fsbk') {
+                contentDesc.innerHTML = `
+                    <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">FSBK - France Superbike</h3>
+                    <div class="h-1 w-20 bg-red-600 mb-6"></div>
+                    <div class="bg-[#151519] p-4 md:p-6 mb-8 border border-white/10 border-l-4 border-l-red-600 rounded-lg">
+                        <h4 class="text-xl md:text-2xl font-bold text-white mb-2 font-racing">${lblSpecs}</h4>
+                        <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
+                    </div>
+                    ${renderPlateaux([
+                        { titre: 'Superbike & Supersport', points: [{ label: 'Concept :', texte: 'Championnat de France vitesse moto et Mondial Side-Car FIM.' }] }
+                    ])}`;
+                contentPhoto.innerHTML = renderPhotoCards(mediaCatalog.filter(m => m.places.includes('fsbk')));
             } else if (nomEvent === 'Tour Auto 2024') {
                 contentDesc.innerHTML = `
                     <h3 class="text-3xl md:text-5xl font-bold text-red-500 mb-2 font-racing tracking-wide uppercase">Tour Auto 2024</h3>
@@ -838,7 +851,7 @@
                         <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
                     </div>
                     <h4 class="text-2xl font-bold text-white mb-4 font-racing">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="this.closest('.mb-6').remove();" class="w-full max-w-sm object-contain"></div>`;
+                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="this.closest('.mb-6').style.display='none';" class="w-full max-w-sm object-contain"></div>`;
                 contentPhoto.innerHTML = prepGallery;
             }
 
