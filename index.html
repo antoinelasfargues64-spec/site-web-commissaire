@@ -159,7 +159,7 @@
         <button onclick="event.stopPropagation(); naviguerImage(-1)" class="absolute left-1 md:left-8 text-white hover:text-red-600 transition-colors focus:outline-none z-[160] p-2 md:p-4 group">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-16 md:w-16 drop-shadow-2xl group-hover:-translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" /></svg>
         </button>
-        <img id="lightbox-img" src="" alt="Plein écran" class="hidden max-h-[90vh] max-w-[95vw] md:max-w-[85vw] object-contain shadow-[0_0_50px_rgba(0,0,0,0.85)] border border-white/10 rounded-lg transition-opacity duration-300">
+        <img id="lightbox-img" src="" alt="Plein écran" onerror="handleImgFallback(this)" class="hidden max-h-[90vh] max-w-[95vw] md:max-w-[85vw] object-contain shadow-[0_0_50px_rgba(0,0,0,0.85)] border border-white/10 rounded-lg transition-opacity duration-300">
         <button onclick="event.stopPropagation(); naviguerImage(1)" class="absolute right-1 md:right-8 text-white hover:text-red-600 transition-colors focus:outline-none z-[160] p-2 md:p-4 group">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-16 md:w-16 drop-shadow-2xl group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" /></svg>
         </button>
@@ -184,9 +184,9 @@
     <!-- HERO -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#09090b]">
         <div id="hero-slider" class="absolute inset-0 z-0">
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.jpg');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.png');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.png');"></div>
+            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.png');"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
@@ -229,7 +229,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center animate-on-scroll">
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal" onerror="this.closest('.aspect-[3/4]').style.display='none';" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/about.png" alt="Antoine - Track Marshal" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -496,7 +496,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start pb-12 border-b border-white/10">
                 <div class="md:col-span-5 space-y-4">
                     <a href="index.html" class="inline-flex items-center gap-4 group">
-                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo" class="h-12 w-auto object-contain">
+                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo" onerror="handleImgFallback(this)" class="h-12 w-auto object-contain">
                         <div>
                             <span class="block font-racing text-3xl font-bold tracking-wider text-white leading-none">ANTOINE LASFARGUES</span>
                             <span class="block text-xs uppercase tracking-[0.25em] text-red-500 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
@@ -529,28 +529,38 @@
     </footer>
 
     <script>
-        // Catalogue centralisé (sans vidéos ; 4_ans.jpg exclu ici et réservé à about.html)
+        // Catalogue centralisé (100 % .png, sans vidéos ; 4_ans.png exclu ici et réservé à about.html)
         const mediaCatalog = [
-            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
-            ...['nogaro1_2.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
+            { type: 'img', src: 'photos_arnos1/arnos1.png', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_arnos3/arnos14.png', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
+            ...['nogaro1_2.png', 'nogaro2.png', 'nogaro3.png', 'nogaro17.png', 'nogaro18.png', 'nogaro19.png', 'nogaro20.png', 'nogaro21.png', 'nogaro22.png'].map((f, i) => ({
                 type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
             })),
             { type: 'img', src: 'photos_pau/pau1.png', alt: 'Alfa Romeo Giulia FIA ETCR - Pau', places: ['home', 'gallery'] },
-            ...['stemilion1.jpg', 'stemilion2.jpg', 'stemilion3.jpg', 'stemilion4.jpg', 'stemilion5.jpg', 'stemilion6.jpg', 'stemilion7.jpg', 'stemilion8.jpg', 'stemilion9.jpg'].map((f, i) => ({
+            ...['stemilion1.png', 'stemilion2.png', 'stemilion3.png', 'stemilion4.png', 'stemilion5.png', 'stemilion6.png', 'stemilion7.png', 'stemilion8.png', 'stemilion9.png'].map((f, i) => ({
                 type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
             })),
-            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
-            ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
+            { type: 'img', src: 'photos_tour-auto/tourauto1.png', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto2.png', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
+            ...['albi1.png', 'albi2.png', 'albi3.png'].map((f, i) => ({
                 type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
             })),
-            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
-            { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
+            { type: 'img', src: 'photos-motos/départ-fsbk.png', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
+            { type: 'img', src: 'photos_commissaire/header 1.png', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 2.png', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 3.png', alt: 'Panneau SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/about.png', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
         ];
+
+        function handleImgFallback(img) {
+            if (!img.dataset.triedJpg && img.src.toLowerCase().endsWith('.png')) {
+                img.dataset.triedJpg = '1';
+                img.src = img.src.slice(0, -4) + '.jpg';
+                return;
+            }
+            const card = img.closest('.media-container, .gallery-card, .aspect-\\[3\\/4\\], .aspect-\\[4\\/3\\], .mb-6');
+            if (card) card.style.display = 'none';
+        }
 
         function shuffleArray(arr) {
             const copy = arr.slice();
@@ -572,7 +582,7 @@
                         src="${encodeURI(item.src)}"
                         alt="${item.alt}"
                         loading="eager"
-                        onerror="console.warn('404 image:', this.src); const c = this.closest('.media-container'); if (c) c.style.display='none';"
+                        onerror="handleImgFallback(this)"
                         class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     >
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
@@ -744,8 +754,10 @@
             const imgClique = element.querySelector('.media-element');
             const srcClique = imgClique ? (imgClique.getAttribute('src') || imgClique.src) : '';
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
-            document.getElementById('lightbox-img').src = galerieActuelle[indexMediaActuel].src;
-            document.getElementById('lightbox-img').classList.remove('hidden');
+            const lbImg = document.getElementById('lightbox-img');
+            delete lbImg.dataset.triedJpg;
+            lbImg.src = galerieActuelle[indexMediaActuel].src;
+            lbImg.classList.remove('hidden');
             const lb = document.getElementById('lightbox');
             lb.classList.remove('hidden'); lb.classList.add('flex');
             lockBackgroundScroll();
@@ -755,7 +767,9 @@
         }
         function naviguerImage(dir) {
             indexMediaActuel = (indexMediaActuel + dir + galerieActuelle.length) % galerieActuelle.length;
-            document.getElementById('lightbox-img').src = galerieActuelle[indexMediaActuel].src;
+            const lbImg = document.getElementById('lightbox-img');
+            delete lbImg.dataset.triedJpg;
+            lbImg.src = galerieActuelle[indexMediaActuel].src;
         }
         function fermerImage() {
             const lb = document.getElementById('lightbox');
@@ -771,7 +785,7 @@
         function renderPhotoCards(items) {
             return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${items.map(it => `
                 <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
-                    <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="const c = this.closest('.media-container'); if (c) c.style.display='none';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
+                    <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="handleImgFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
                 </div>
             `).join('')}</div>`;
@@ -851,7 +865,7 @@
                         <p class="text-zinc-400 text-sm">Circuit Européen Pau-Arnos ${btnCarte('Circuit Européen Pau-Arnos')}</p>
                     </div>
                     <h4 class="text-2xl font-bold text-white mb-4 font-racing">${lblLayout}</h4>
-                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="this.closest('.mb-6').style.display='none';" class="w-full max-w-sm object-contain"></div>`;
+                    <div class="mb-6 bg-white p-4 flex justify-center rounded-lg"><img src="map_circuits/Pau-Arnos.png" alt="Tracé" onerror="handleImgFallback(this)" class="w-full max-w-sm object-contain"></div>`;
                 contentPhoto.innerHTML = prepGallery;
             }
 
