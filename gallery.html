@@ -10,7 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <script>
-        // Redirige vers index.html lors d'un rechargement de la page (F5 / actualiser),
+        // Redirige vers index.html à chaque rechargement de la page (F5 / actualiser),
         // tout en laissant fonctionner les visites / retours vers la galerie.
         (function () {
             let isReload = false;
@@ -23,10 +23,10 @@
                 }
             } catch (e) {}
 
-            if (!isReload && sessionStorage.getItem('gallery_visited') === '1') {
+            if (!isReload && sessionStorage.getItem('gallery_loaded') === '1') {
                 isReload = true;
             }
-            sessionStorage.setItem('gallery_visited', '1');
+            sessionStorage.setItem('gallery_loaded', '1');
 
             if (isReload) {
                 window.location.replace('index.html');
@@ -179,19 +179,28 @@
     </footer>
 
     <script>
-        // Catalogue complet des photos connues de la collection
+        // Si la page est rechargée (F5 / actualiser), on revient sur index.html
+        window.addEventListener('pageshow', function (event) {
+            const isReloadNav = (event.persisted || (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload'));
+            if (isReloadNav && sessionStorage.getItem('gallery_active') === '1') {
+                window.location.replace('index.html');
+                return;
+            }
+            sessionStorage.setItem('gallery_active', '1');
+        });
+
+        // Catalogue des photos de la galerie (nogaro 1 et tour auto 24 retirés)
         const mediaCatalog = [
             { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
-            ...['nogaro1_2.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
-                type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
+            ...['nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
+                type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 2}`, places: ['home', 'gallery']
             })),
             { type: 'img', src: 'photos_pau/pau1.png', alt: 'Alfa Romeo Giulia FIA ETCR - Pau', places: ['home', 'gallery'] },
             ...['stemilion1.jpg', 'stemilion2.jpg', 'stemilion3.jpg', 'stemilion4.jpg', 'stemilion5.jpg', 'stemilion6.jpg', 'stemilion7.jpg', 'stemilion8.jpg', 'stemilion9.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
             })),
             { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
             ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
                 type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
             })),
@@ -206,12 +215,30 @@
             { type: 'img', src: 'map_circuits/Pau-ville.jpg', alt: 'Tracé du circuit de Pau-Ville', places: ['gallery'] }
         ];
 
-        function shuffleArray(arr) {
-            const copy = arr.slice();
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
+        // Mélange cryptographique/non-cyclique qui garantit un ordre différent du précédent
+        function shuffleDistinctOrder(arr, lastSignatureKey) {
+            if (arr.length <= 1) return arr.slice();
+            let previousSig = '';
+            try {
+                previousSig = sessionStorage.getItem(lastSignatureKey) || '';
+            } catch (e) {}
+
+            let copy = arr.slice();
+            let attempts = 0;
+            do {
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const randBuffer = new Uint32Array(1);
+                    window.crypto.getRandomValues(randBuffer);
+                    const j = randBuffer[0] % (i + 1);
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                attempts++;
+            } while (copy.map(x => x.src).join('|') === previousSig && attempts < 10);
+
+            try {
+                sessionStorage.setItem(lastSignatureKey, copy.map(x => x.src).join('|'));
+            } catch (e) {}
+
             return copy;
         }
 
@@ -245,19 +272,35 @@
         function renderFullGallery() {
             const container = document.getElementById('full-gallery-grid');
             if (!container) return;
-            const galleryMedia = shuffleArray(mediaCatalog.filter(m => m.places.includes('gallery')));
-            container.innerHTML = galleryMedia.map(item => `
-                <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
-                    <img
-                        src="${encodeURI(item.src)}"
-                        alt="${item.alt}"
-                        loading="eager"
-                        onerror="handleImgFallback(this)"
-                        class="w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out"
-                    >
-                    <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
-                </div>
-            `).join('');
+            const filtered = mediaCatalog.filter(m => m.places.includes('gallery'));
+            const galleryMedia = shuffleDistinctOrder(filtered, 'gallery_last_order');
+
+            // Formats visuels variés appliqués aléatoirement à chaque visite pour changer la disposition
+            const aspectClasses = ['', 'aspect-[4/3]', 'aspect-[3/4]', 'aspect-square', 'aspect-[16/10]'];
+            const spacingClasses = ['mb-4', 'mb-6', 'mb-8'];
+
+            container.innerHTML = galleryMedia.map(item => {
+                const randBuf = new Uint32Array(2);
+                window.crypto.getRandomValues(randBuf);
+                const aspectCls = aspectClasses[randBuf[0] % aspectClasses.length];
+                const marginCls = spacingClasses[randBuf[1] % spacingClasses.length];
+                const imgClass = aspectCls
+                    ? `w-full ${aspectCls} object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out`
+                    : 'w-full h-auto object-cover media-element group-hover:scale-105 transition-transform duration-700 ease-in-out';
+
+                return `
+                    <div class="break-inside-avoid ${marginCls} w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
+                        <img
+                            src="${encodeURI(item.src)}"
+                            alt="${item.alt}"
+                            loading="eager"
+                            onerror="handleImgFallback(this)"
+                            class="${imgClass}"
+                        >
+                        <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function lockBackgroundScroll() { document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden'; }
