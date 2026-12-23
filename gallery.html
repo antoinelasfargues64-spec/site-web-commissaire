@@ -9,24 +9,6 @@
     <link rel="apple-touch-icon" href="logo_onglet/logo_onglet_dark.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-    <script>
-        // Retourne sur index.html uniquement lors d'un vrai rechargement (F5 / actualiser)
-        (function () {
-            let isReload = false;
-            try {
-                const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-                if (navEntries && navEntries.length > 0) {
-                    isReload = navEntries[0].type === 'reload';
-                } else if (performance.navigation) {
-                    isReload = performance.navigation.type === 1;
-                }
-            } catch (e) {}
-
-            if (isReload) {
-                window.location.replace('index.html');
-            }
-        })();
-    </script>
     <style>
         :root {
             --racing-red: #e60000;
@@ -173,7 +155,17 @@
     </footer>
 
     <script>
-        // Catalogue des photos de la galerie (nogaro 1 et tour auto 24 retirés)
+        // Si la page est rechargée (F5 / actualiser), on revient sur index.html
+        window.addEventListener('pageshow', function (event) {
+            const isReloadNav = (event.persisted || (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload'));
+            if (isReloadNav && sessionStorage.getItem('gallery_active') === '1') {
+                window.location.replace('index.html');
+                return;
+            }
+            sessionStorage.setItem('gallery_active', '1');
+        });
+
+        // Catalogue de la galerie (sans maps des circuits, sans 4_ans, sans nogaro 1 ni tour auto 24)
         const mediaCatalog = [
             { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
@@ -192,12 +184,13 @@
             { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/4_ans.jpg', alt: 'Antoine à 4 ans au Grand Prix de Pau', places: ['gallery'] },
-            { type: 'img', src: 'map_circuits/albi.png', alt: "Tracé du circuit d'Albi", places: ['gallery'] },
-            { type: 'img', src: 'map_circuits/Pau-Arnos.png', alt: 'Tracé du circuit de Pau-Arnos', places: ['gallery'] },
-            { type: 'img', src: 'map_circuits/Pau-ville.jpg', alt: 'Tracé du circuit de Pau-Ville', places: ['gallery'] }
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
         ];
+
+        function isExcludedGalleryMedia(item) {
+            const lowerSrc = (item.src || '').toLowerCase();
+            return lowerSrc.includes('map_circuits/') || lowerSrc.includes('4_ans');
+        }
 
         function shuffleDistinctOrder(arr, lastSignatureKey) {
             if (arr.length <= 1) return arr.slice();
@@ -255,7 +248,7 @@
         function renderFullGallery() {
             const container = document.getElementById('full-gallery-grid');
             if (!container) return;
-            const filtered = mediaCatalog.filter(m => m.places.includes('gallery'));
+            const filtered = mediaCatalog.filter(m => m.places.includes('gallery') && !isExcludedGalleryMedia(m));
             const galleryMedia = shuffleDistinctOrder(filtered, 'gallery_last_order');
 
             const aspectClasses = ['', 'aspect-[4/3]', 'aspect-[3/4]', 'aspect-square', 'aspect-[16/10]'];
