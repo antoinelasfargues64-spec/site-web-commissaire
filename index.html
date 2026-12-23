@@ -529,7 +529,7 @@
     </footer>
 
     <script>
-        // Catalogue centralisé (.jpg par défaut avec repli .png, sans vidéos ; 4_ans.jpg exclu et réservé à about.html)
+        // Catalogue centralisé (sans maps des circuits ni 4_ans dans la galerie et l'aperçu index)
         const mediaCatalog = [
             { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
@@ -551,6 +551,11 @@
             { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
         ];
+
+        function isExcludedIndexMedia(item) {
+            const lowerSrc = (item.src || '').toLowerCase();
+            return lowerSrc.includes('map_circuits/') || lowerSrc.includes('4_ans');
+        }
 
         function handleImgFallback(img) {
             const extensions = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.JPEG'];
@@ -591,7 +596,7 @@
         function renderHomeGalleryPreview() {
             const container = document.getElementById('home-gallery-grid');
             if (!container) return;
-            const homeMedia = mediaCatalog.filter(m => m.places.includes('home'));
+            const homeMedia = mediaCatalog.filter(m => m.places.includes('home') && !isExcludedIndexMedia(m));
             const selected = shuffleArray(homeMedia).slice(0, 6);
             container.innerHTML = selected.map(item => `
                 <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
@@ -804,7 +809,8 @@
         }
 
         function renderPhotoCards(items) {
-            return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${items.map(it => `
+            const safeItems = items.filter(it => !isExcludedIndexMedia(it));
+            return `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">${safeItems.map(it => `
                 <div class="bg-[#151519] overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-lg media-container aspect-[4/3]" onclick="ouvrirMedia(this)">
                     <img src="${encodeURI(it.src)}" alt="${it.alt}" loading="lazy" onerror="handleImgFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 media-element">
                     <div class="absolute inset-0 bg-red-600 opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none"></div>
@@ -813,7 +819,7 @@
         }
 
         function getMeetingPhotos(placeKey) {
-            return mediaCatalog.filter(m => Array.isArray(m.places) && m.places.includes(placeKey));
+            return mediaCatalog.filter(m => Array.isArray(m.places) && m.places.includes(placeKey) && !isExcludedIndexMedia(m));
         }
 
         function ouvrirMeeting(nomEvent) {
