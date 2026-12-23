@@ -155,7 +155,7 @@
     </footer>
 
     <script>
-        // Même catalogue centralisé que index.html (sans vidéos ; 4_ans.png exclu et réservé à about.html)
+        // Même catalogue centralisé que index.html (sans vidéos ; 4_ans exclu et réservé à about.html)
         const mediaCatalog = [
             { type: 'img', src: 'photos_arnos1/arnos1.png', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
             { type: 'img', src: 'photos_arnos3/arnos14.png', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
@@ -179,13 +179,30 @@
         ];
 
         function handleImgFallback(img) {
-            if (!img.dataset.triedJpg && img.src.toLowerCase().endsWith('.png')) {
-                img.dataset.triedJpg = '1';
-                img.src = img.src.slice(0, -4) + '.jpg';
-                return;
+            const extensions = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.JPEG'];
+            if (!img.dataset.fallbackIndex) {
+                img.dataset.fallbackIndex = '0';
             }
-            const card = img.closest('.media-container');
-            if (card) card.style.display = 'none';
+            const idx = parseInt(img.dataset.fallbackIndex, 10);
+            const rawSrc = img.getAttribute('src') || '';
+            const decodedSrc = decodeURIComponent(rawSrc);
+            const baseSrc = img.dataset.baseSrc || decodedSrc.replace(/\.(jpg|png|jpeg)$/i, '');
+            img.dataset.baseSrc = baseSrc;
+
+            if (idx < extensions.length) {
+                img.dataset.fallbackIndex = String(idx + 1);
+                const nextSrc = encodeURI(baseSrc + extensions[idx]);
+                if (rawSrc !== nextSrc) {
+                    img.src = nextSrc;
+                    return;
+                }
+                return handleImgFallback(img);
+            }
+
+            console.warn('Photo introuvable :', img.src);
+            img.style.border = '2px dashed #e60000';
+            img.style.minHeight = '140px';
+            img.style.backgroundColor = '#18181d';
         }
 
         function renderFullGallery() {
@@ -224,7 +241,8 @@
             const srcClique = imgClique ? (imgClique.getAttribute('src') || imgClique.src) : '';
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
             const lbImg = document.getElementById('lightbox-img');
-            delete lbImg.dataset.triedJpg;
+            delete lbImg.dataset.fallbackIndex;
+            delete lbImg.dataset.baseSrc;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
             lbImg.classList.remove('hidden');
             const lb = document.getElementById('lightbox');
@@ -238,7 +256,8 @@
         function naviguerImage(dir) {
             indexMediaActuel = (indexMediaActuel + dir + galerieActuelle.length) % galerieActuelle.length;
             const lbImg = document.getElementById('lightbox-img');
-            delete lbImg.dataset.triedJpg;
+            delete lbImg.dataset.fallbackIndex;
+            delete lbImg.dataset.baseSrc;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
         }
 
