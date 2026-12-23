@@ -184,9 +184,9 @@
     <!-- HERO -->
     <header class="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#09090b]">
         <div id="hero-slider" class="absolute inset-0 z-0">
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-100" style="background-image: url('photos_commissaire/header%201.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%202.jpg');"></div>
-            <div class="hero-slide absolute inset-0 transition-opacity duration-1000 opacity-0" style="background-image: url('photos_commissaire/header%203.jpg');"></div>
+            <img src="photos_commissaire/header%201.jpg" alt="Header 1" onerror="handleImgFallback(this)" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100">
+            <img src="photos_commissaire/header%202.jpg" alt="Header 2" onerror="handleImgFallback(this)" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
+            <img src="photos_commissaire/header%203.jpg" alt="Header 3" onerror="handleImgFallback(this)" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0">
             <div class="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-[#09090b]"></div>
         </div>
         <div class="z-20 text-center px-4 w-full flex flex-col items-center justify-center mt-12 md:mt-20">
