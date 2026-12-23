@@ -10,23 +10,17 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <script>
-        // Redirige vers index.html à chaque rechargement de la page (F5 / actualiser),
-        // tout en laissant fonctionner les visites / retours vers la galerie.
+        // Retourne sur index.html uniquement lors d'un vrai rechargement (F5 / actualiser)
         (function () {
             let isReload = false;
             try {
                 const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-                if (navEntries && navEntries.length > 0 && navEntries[0].type === 'reload') {
-                    isReload = true;
-                } else if (performance.navigation && performance.navigation.type === 1) {
-                    isReload = true;
+                if (navEntries && navEntries.length > 0) {
+                    isReload = navEntries[0].type === 'reload';
+                } else if (performance.navigation) {
+                    isReload = performance.navigation.type === 1;
                 }
             } catch (e) {}
-
-            if (!isReload && sessionStorage.getItem('gallery_loaded') === '1') {
-                isReload = true;
-            }
-            sessionStorage.setItem('gallery_loaded', '1');
 
             if (isReload) {
                 window.location.replace('index.html');
@@ -179,16 +173,6 @@
     </footer>
 
     <script>
-        // Si la page est rechargée (F5 / actualiser), on revient sur index.html
-        window.addEventListener('pageshow', function (event) {
-            const isReloadNav = (event.persisted || (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] && performance.getEntriesByType('navigation')[0].type === 'reload'));
-            if (isReloadNav && sessionStorage.getItem('gallery_active') === '1') {
-                window.location.replace('index.html');
-                return;
-            }
-            sessionStorage.setItem('gallery_active', '1');
-        });
-
         // Catalogue des photos de la galerie (nogaro 1 et tour auto 24 retirés)
         const mediaCatalog = [
             { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
@@ -215,7 +199,6 @@
             { type: 'img', src: 'map_circuits/Pau-ville.jpg', alt: 'Tracé du circuit de Pau-Ville', places: ['gallery'] }
         ];
 
-        // Mélange cryptographique/non-cyclique qui garantit un ordre différent du précédent
         function shuffleDistinctOrder(arr, lastSignatureKey) {
             if (arr.length <= 1) return arr.slice();
             let previousSig = '';
@@ -275,7 +258,6 @@
             const filtered = mediaCatalog.filter(m => m.places.includes('gallery'));
             const galleryMedia = shuffleDistinctOrder(filtered, 'gallery_last_order');
 
-            // Formats visuels variés appliqués aléatoirement à chaque visite pour changer la disposition
             const aspectClasses = ['', 'aspect-[4/3]', 'aspect-[3/4]', 'aspect-square', 'aspect-[16/10]'];
             const spacingClasses = ['mb-4', 'mb-6', 'mb-8'];
 
