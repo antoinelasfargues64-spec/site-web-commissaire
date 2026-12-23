@@ -553,21 +553,30 @@
         ];
 
         function handleImgFallback(img) {
-            if (!img.dataset.triedAlt) {
-                const lower = img.src.toLowerCase();
-                if (lower.endsWith('.jpg')) {
-                    img.dataset.triedAlt = '1';
-                    img.src = img.src.slice(0, -4) + '.png';
-                    return;
-                }
-                if (lower.endsWith('.png')) {
-                    img.dataset.triedAlt = '1';
-                    img.src = img.src.slice(0, -4) + '.jpg';
-                    return;
-                }
+            const extensions = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.JPEG'];
+            if (!img.dataset.fallbackIndex) {
+                img.dataset.fallbackIndex = '0';
             }
-            const card = img.closest('.media-container, .gallery-card, .aspect-\\[3\\/4\\], .aspect-\\[4\\/3\\], .mb-6');
-            if (card) card.style.display = 'none';
+            const idx = parseInt(img.dataset.fallbackIndex, 10);
+            const rawSrc = img.getAttribute('src') || '';
+            const decodedSrc = decodeURIComponent(rawSrc);
+            const baseSrc = img.dataset.baseSrc || decodedSrc.replace(/\.(jpg|png|jpeg)$/i, '');
+            img.dataset.baseSrc = baseSrc;
+
+            if (idx < extensions.length) {
+                img.dataset.fallbackIndex = String(idx + 1);
+                const nextSrc = encodeURI(baseSrc + extensions[idx]);
+                if (rawSrc !== nextSrc) {
+                    img.src = nextSrc;
+                    return;
+                }
+                return handleImgFallback(img);
+            }
+
+            console.warn('Photo introuvable :', img.src);
+            img.style.border = '2px dashed #e60000';
+            img.style.minHeight = '140px';
+            img.style.backgroundColor = '#18181d';
         }
 
         function shuffleArray(arr) {
@@ -764,6 +773,8 @@
             indexMediaActuel = Math.max(0, galerieActuelle.findIndex(m => m.src === srcClique));
             const lbImg = document.getElementById('lightbox-img');
             delete lbImg.dataset.triedAlt;
+            delete lbImg.dataset.fallbackIndex;
+            delete lbImg.dataset.baseSrc;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
             lbImg.classList.remove('hidden');
             const lb = document.getElementById('lightbox');
@@ -777,6 +788,8 @@
             indexMediaActuel = (indexMediaActuel + dir + galerieActuelle.length) % galerieActuelle.length;
             const lbImg = document.getElementById('lightbox-img');
             delete lbImg.dataset.triedAlt;
+            delete lbImg.dataset.fallbackIndex;
+            delete lbImg.dataset.baseSrc;
             lbImg.src = galerieActuelle[indexMediaActuel].src;
         }
         function fermerImage() {
