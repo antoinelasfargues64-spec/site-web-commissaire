@@ -9,6 +9,30 @@
     <link rel="apple-touch-icon" href="logo_onglet/logo_onglet_dark.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Inter:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script>
+        // Redirige vers index.html lors d'un rechargement de la page (F5 / actualiser),
+        // tout en laissant fonctionner les visites / retours vers la galerie.
+        (function () {
+            let isReload = false;
+            try {
+                const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                if (navEntries && navEntries.length > 0 && navEntries[0].type === 'reload') {
+                    isReload = true;
+                } else if (performance.navigation && performance.navigation.type === 1) {
+                    isReload = true;
+                }
+            } catch (e) {}
+
+            if (!isReload && sessionStorage.getItem('gallery_visited') === '1') {
+                isReload = true;
+            }
+            sessionStorage.setItem('gallery_visited', '1');
+
+            if (isReload) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
     <style>
         :root {
             --racing-red: #e60000;
@@ -155,28 +179,41 @@
     </footer>
 
     <script>
-        // Même catalogue centralisé que index.html (sans vidéos ; 4_ans exclu et réservé à about.html)
+        // Catalogue complet des photos connues de la collection
         const mediaCatalog = [
-            { type: 'img', src: 'photos_arnos1/arnos1.png', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_arnos3/arnos14.png', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
-            ...['nogaro1_2.png', 'nogaro2.png', 'nogaro3.png', 'nogaro17.png', 'nogaro18.png', 'nogaro19.png', 'nogaro20.png', 'nogaro21.png', 'nogaro22.png'].map((f, i) => ({
+            { type: 'img', src: 'photos_arnos1/arnos1.jpg', alt: 'Circuit Pau-Arnos', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_arnos3/arnos14.jpg', alt: 'Moto n°93 au box Pau-Arnos', places: ['home', 'gallery'] },
+            ...['nogaro1_2.jpg', 'nogaro2.jpg', 'nogaro3.jpg', 'nogaro17.jpg', 'nogaro18.jpg', 'nogaro19.jpg', 'nogaro20.jpg', 'nogaro21.jpg', 'nogaro22.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_nogaro/${f}`, alt: `Nogaro ${i + 1}`, places: ['home', 'gallery']
             })),
             { type: 'img', src: 'photos_pau/pau1.png', alt: 'Alfa Romeo Giulia FIA ETCR - Pau', places: ['home', 'gallery'] },
-            ...['stemilion1.png', 'stemilion2.png', 'stemilion3.png', 'stemilion4.png', 'stemilion5.png', 'stemilion6.png', 'stemilion7.png', 'stemilion8.png', 'stemilion9.png'].map((f, i) => ({
+            ...['stemilion1.jpg', 'stemilion2.jpg', 'stemilion3.jpg', 'stemilion4.jpg', 'stemilion5.jpg', 'stemilion6.jpg', 'stemilion7.jpg', 'stemilion8.jpg', 'stemilion9.jpg'].map((f, i) => ({
                 type: 'img', src: `photos_stemilion/${f}`, alt: `Saint-Émilion ${i + 1}`, places: ['home', 'gallery']
             })),
-            { type: 'img', src: 'photos_tour-auto/tourauto1.png', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_tour-auto/tourauto2.png', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
-            ...['albi1.png', 'albi2.png', 'albi3.png'].map((f, i) => ({
+            { type: 'img', src: 'photos_tour-auto/tourauto1.jpg', alt: 'Ligier Gitanes n°251 - Tour Auto', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_tour-auto/tourauto2.jpg', alt: 'Tour Auto 2024', places: ['home', 'gallery', 'tour-auto-24'] },
+            ...['albi1.jpg', 'albi2.jpg', 'albi3.jpg'].map((f, i) => ({
                 type: 'img', src: `photos-albi/${f}`, alt: `Albi ${i + 1}`, places: ['home', 'gallery', 'albi']
             })),
-            { type: 'img', src: 'photos-motos/départ-fsbk.png', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
+            { type: 'img', src: 'photos-motos/départ-fsbk.jpg', alt: 'Départ FSBK', places: ['home', 'gallery', 'fsbk'] },
             { type: 'img', src: 'photos_commissaire/header 1.jpg', alt: 'Drapeau jaune et SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 2.png', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/header 3.png', alt: 'Panneau SC', places: ['home', 'gallery'] },
-            { type: 'img', src: 'photos_commissaire/about.png', alt: 'Commissaire en piste', places: ['home', 'gallery'] }
+            { type: 'img', src: 'photos_commissaire/header 2.jpg', alt: 'Drapeau bleu', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/header 3.jpg', alt: 'Panneau SC', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/about.jpg', alt: 'Commissaire en piste', places: ['home', 'gallery'] },
+            { type: 'img', src: 'photos_commissaire/4_ans.jpg', alt: 'Antoine à 4 ans au Grand Prix de Pau', places: ['gallery'] },
+            { type: 'img', src: 'map_circuits/albi.png', alt: "Tracé du circuit d'Albi", places: ['gallery'] },
+            { type: 'img', src: 'map_circuits/Pau-Arnos.png', alt: 'Tracé du circuit de Pau-Arnos', places: ['gallery'] },
+            { type: 'img', src: 'map_circuits/Pau-ville.jpg', alt: 'Tracé du circuit de Pau-Ville', places: ['gallery'] }
         ];
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
 
         function handleImgFallback(img) {
             const extensions = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.JPEG'];
@@ -208,7 +245,7 @@
         function renderFullGallery() {
             const container = document.getElementById('full-gallery-grid');
             if (!container) return;
-            const galleryMedia = mediaCatalog.filter(m => m.places.includes('gallery'));
+            const galleryMedia = shuffleArray(mediaCatalog.filter(m => m.places.includes('gallery')));
             container.innerHTML = galleryMedia.map(item => `
                 <div class="break-inside-avoid mb-4 md:mb-6 w-full bg-[#111114]/90 overflow-hidden rounded-2xl border border-white/10 relative group cursor-pointer shadow-xl media-container" onclick="ouvrirMedia(this)">
                     <img
