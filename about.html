@@ -89,7 +89,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mb-16 md:mb-20 p-6 sm:p-8 rounded-2xl bg-[#111114]/70 border border-white/10">
                 <div class="md:col-span-5 relative order-2 md:order-1">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/4_ans.jpg" alt="Antoine enfant" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/4_ans.jpg" alt="Antoine enfant" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 border-t-2 border-l-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -128,7 +128,7 @@
 
                 <div class="md:col-span-5 relative">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal Auto" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos_commissaire/about.jpg" alt="Antoine - Track Marshal Auto" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -bottom-4 -right-4 w-16 h-16 md:w-24 md:h-24 border-b-2 border-r-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -138,7 +138,7 @@
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center p-6 sm:p-8 rounded-2xl bg-[#111114]/70 border border-white/10">
                 <div class="md:col-span-5 relative order-2 md:order-1">
                     <div class="aspect-[3/4] bg-[#141418] border border-white/10 rounded-xl overflow-hidden relative shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                        <img src="photos-motos/départ-fsbk.jpg" alt="FSBK Start - Moto" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
+                        <img src="photos-motos/d%C3%A9part-fsbk.jpg" alt="FSBK Start - Moto" onerror="handleImgFallback(this)" class="w-full h-full object-cover opacity-85 hover:opacity-100 transition-opacity">
                     </div>
                     <div class="absolute -top-4 -left-4 w-16 h-16 md:w-24 md:h-24 border-t-2 border-l-2 border-red-600/80 -z-10"></div>
                 </div>
@@ -169,7 +169,7 @@
                 <!-- IDENTITÉ -->
                 <div class="md:col-span-5 space-y-4">
                     <a href="index.html" class="inline-flex items-center gap-4 group">
-                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo Antoine Lasfargues" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                        <img src="logo_onglet/logo_onglet_dark.png" alt="Logo Antoine Lasfargues" onerror="handleImgFallback(this)" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                         <div>
                             <span class="block font-racing text-3xl font-bold tracking-wider text-white leading-none">ANTOINE LASFARGUES</span>
                             <span class="block text-xs uppercase tracking-[0.25em] text-red-500 font-semibold mt-1" data-i18n="footer_role">Commissaire de piste FFSA & FFM</span>
@@ -216,6 +216,33 @@
     </footer>
 
     <script>
+        function handleImgFallback(img) {
+            const extensions = ['.jpg', '.png', '.jpeg', '.JPG', '.PNG', '.JPEG'];
+            if (!img.dataset.fallbackIndex) {
+                img.dataset.fallbackIndex = '0';
+            }
+            const idx = parseInt(img.dataset.fallbackIndex, 10);
+            const rawSrc = img.getAttribute('src') || '';
+            const decodedSrc = decodeURIComponent(rawSrc);
+            const baseSrc = img.dataset.baseSrc || decodedSrc.replace(/\.(jpg|png|jpeg)$/i, '');
+            img.dataset.baseSrc = baseSrc;
+
+            if (idx < extensions.length) {
+                img.dataset.fallbackIndex = String(idx + 1);
+                const nextSrc = encodeURI(baseSrc + extensions[idx]);
+                if (rawSrc !== nextSrc) {
+                    img.src = nextSrc;
+                    return;
+                }
+                return handleImgFallback(img);
+            }
+
+            console.warn('Photo introuvable :', img.src);
+            img.style.border = '2px dashed #e60000';
+            img.style.minHeight = '140px';
+            img.style.backgroundColor = '#18181d';
+        }
+
         let currentLang = localStorage.getItem('site_lang') || 'fr';
 
         const translations = {
